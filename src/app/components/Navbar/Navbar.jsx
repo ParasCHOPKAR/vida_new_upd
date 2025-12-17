@@ -1,17 +1,24 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
+import { FaRegCommentDots } from "react-icons/fa";
 import "./Navbar.css";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
-
-  // Mobile dropdown states
   const [prodOpen, setProdOpen] = useState(false);
-  const [servOpen, setServOpen] = useState(false);
 
-  const closeSidebar = () => setOpen(false);
+  useEffect(() => {
+    const nav = document.querySelector(".navbar");
+    const onScroll = () => {
+      window.scrollY > 60
+        ? nav.classList.add("scrolled")
+        : nav.classList.remove("scrolled");
+    };
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
     <>
@@ -19,24 +26,24 @@ export default function Navbar() {
       <nav className="navbar">
         <div className="nav-container">
 
-          {/* LOGO */}
-          <div className="logo-area">
+          {/* LEFT */}
+          <div className="nav-left">
             <Link href="/">
-              <img src="/images/logo_01.jpg" alt="VIDA Logo" className="logo" />
+              <img
+                src="/images/logo_bg_removed.png"
+                alt="VIDA Life Sciences"
+                className="logo"
+              />
             </Link>
           </div>
 
-          {/* DESKTOP LINKS */}
+          {/* CENTER */}
           <ul className="nav-links">
             <li><Link href="/">Home</Link></li>
             <li><Link href="/about">About</Link></li>
 
-            {/* PRODUCTS DROPDOWN */}
             <li className="dropdown">
-              <Link href="/products" className="dropdown-title">
-                Products ▾
-              </Link>
-
+              <span className="dropdown-title">Products ▾</span>
               <ul className="dropdown-menu">
                 <li><Link href="/products/CSSD-Equipments">CSSD Equipments</Link></li>
                 <li><Link href="/products/CSSD-SS-Furniture">CSSD SS Furniture</Link></li>
@@ -49,70 +56,59 @@ export default function Navbar() {
               </ul>
             </li>
 
-            {/* SERVICES DROPDOWN */}
-            <li className="dropdown">
-              <Link href="/services" className="dropdown-title">Services </Link>
-           
-            </li>
-
+            <li><Link href="/services">Services</Link></li>
             <li><Link href="/contact">Contact</Link></li>
           </ul>
 
-          {/* MOBILE HAMBURGER BUTTON */}
-          <button className="menu-btn" onClick={() => setOpen(true)}>☰</button>
+          {/* RIGHT */}
+          <div className="nav-right">
+            <Link href="/contact" className="cta-btn">
+              <FaRegCommentDots />
+              Send Us a Message
+            </Link>
+
+            <button className="menu-btn" onClick={() => setOpen(true)}>☰</button>
+          </div>
+
         </div>
       </nav>
 
       {/* OVERLAY */}
-      <div className={`overlay ${open ? "show" : ""}`} onClick={closeSidebar}></div>
+      <div className={`overlay ${open ? "show" : ""}`} onClick={() => setOpen(false)} />
 
       {/* SIDEBAR */}
       <aside className={`sidebar ${open ? "open" : ""}`}>
-        <div className="sidebar-top">
-          <button className="close-sidebar" onClick={closeSidebar}>✕</button>
-        </div>
+        <button className="close-sidebar" onClick={() => setOpen(false)}>✕</button>
 
         <ul className="sidebar-links">
+          <li><Link href="/" onClick={() => setOpen(false)}>Home</Link></li>
+          <li><Link href="/about" onClick={() => setOpen(false)}>About</Link></li>
 
-          <li><Link href="/" onClick={closeSidebar}>Home</Link></li>
-          <li><Link href="/about" onClick={closeSidebar}>About</Link></li>
+          <li>
+            <button
+              className="mobile-dropdown-btn"
+              onClick={() => setProdOpen(!prodOpen)}
+            >
+              Products {prodOpen ? "▴" : "▾"}
+            </button>
 
-          {/* MOBILE PRODUCTS DROPDOWN */}
-     <li>
-  <button
-    className="mobile-dropdown-btn"
-    onClick={() => setProdOpen(!prodOpen)}
-  >
-    Products {prodOpen ? "▴" : "▾"}
-  </button>
+            <ul className={`mobile-dropdown ${prodOpen ? "show" : ""}`}>
+              <li><Link href="/products" onClick={() => setOpen(false)}>View All Products</Link></li>
+              <li><Link href="/products/CSSD-Equipments" onClick={() => setOpen(false)}>CSSD Equipments</Link></li>
+              <li><Link href="/products/CSSD-SS-Furniture" onClick={() => setOpen(false)}>CSSD SS Furniture</Link></li>
+              <li><Link href="/products/Automatic-Bed-Pan-Washer-Disinfector" onClick={() => setOpen(false)}>Automatic Bed Pan Washer</Link></li>
+              <li><Link href="/products/Manual-Bed-Pan-Washer-Disinfector" onClick={() => setOpen(false)}>Manual Bed Pan Washer</Link></li>
+              <li><Link href="/products/Hospital-SS-Furniture" onClick={() => setOpen(false)}>Hospital SS Furniture</Link></li>
+              <li><Link href="/products/Horizontal-Autoclave" onClick={() => setOpen(false)}>Horizontal Autoclave</Link></li>
+              <li><Link href="/products/ETO-Sterilizer" onClick={() => setOpen(false)}>E.T.O. Sterilizer</Link></li>
+            </ul>
+          </li>
 
-  <ul className={`mobile-dropdown ${prodOpen ? "show" : ""}`}>
-
-    {/* VIEW ALL PRODUCTS LINK */}
-    <li><Link href="/products" onClick={closeSidebar}>View All Products</Link></li>
-
-    <li><Link href="/products/CSSD-Equipments" onClick={closeSidebar}>CSSD Equipments</Link></li>
-    <li><Link href="/products/CSSD-SS-Furniture" onClick={closeSidebar}>CSSD SS Furniture</Link></li>
-    <li><Link href="/products/Automatic-Bed-Pan-Washer-Disinfector" onClick={closeSidebar}>Automatic Bed Pan Washer Disinfector</Link></li>
-    <li><Link href="/products/Manual-Bed-Pan-Washer-Disinfector" onClick={closeSidebar}>Manual Bed Pan Washer Disinfector</Link></li>
-    <li><Link href="/products/Hospital-SS-Furniture" onClick={closeSidebar}>Hospital SS Furniture</Link></li>
-    <li><Link href="/products/Horizontal-Autoclave" onClick={closeSidebar}>Horizontal Autoclave</Link></li>
-    <li><Link href="/products/ETO-Sterilizer" onClick={closeSidebar}>E.T.O. Sterilizer</Link></li>
-    <li><Link href="/products/CSSD-Project" onClick={closeSidebar}>CSSD Project</Link></li>
-
-  </ul>
-</li>
-
-
-          {/* MOBILE SERVICES DROPDOWN */}
- <li>
-  <Link href="/services" onClick={closeSidebar}>
-    Services
-  </Link>
-</li>
-
-
-          <li><Link href="/contact" onClick={closeSidebar}>Contact</Link></li>
+          <li className="sidebar-cta-wrap">
+            <Link href="/contact" className="sidebar-cta-btn" onClick={() => setOpen(false)}>
+              Contact Us
+            </Link>
+          </li>
         </ul>
       </aside>
     </>

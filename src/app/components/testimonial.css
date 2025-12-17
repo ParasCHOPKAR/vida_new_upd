@@ -1,0 +1,123 @@
+/* ===========================
+   TESTIMONIAL SECTION
+=========================== */
+
+.testimonial-section {
+  padding: 140px 30px;
+  text-align: center;
+  background: #ffffff;
+}
+
+.testi-subtitle {
+  max-width: 700px;
+  margin: 10px auto 60px;
+  font-size: 17px;
+  color: #666;
+  line-height: 1.7;
+}
+
+/* Wrapper holds three cards always */
+.testimonial-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 45px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Base Card Style */
+.testimonial-card {
+  width: 380px;
+  min-height: 330px;
+  padding: 30px;
+  background: white;
+  border-radius: 18px;
+  box-shadow: 0px 8px 30px rgba(0,0,0,0.08);
+  transition: all 0.6s ease;
+  opacity: 0.3;
+  transform: scale(0.85);
+}
+
+/* Left card */
+.left-card {
+  opacity: 0.6;
+  transform: scale(0.9) translateX(-20px);
+}
+
+/* Right card */
+.right-card {
+  opacity: 0.6;
+  transform: scale(0.9) translateX(20px);
+}
+
+/* Center Highlighted Card */
+.active-card {
+  opacity: 1;
+  transform: scale(1.08);
+  z-index: 10;
+  box-shadow: 0px 12px 40px rgba(0,0,0,0.15);
+}
+
+/* Hide all remaining cards */
+.hidden-card {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.7);
+  display: none;
+}
+
+/* Stars */
+.stars {
+  font-size: 22px;
+  color: #FFB400;
+  margin-bottom: 18px;
+}
+
+.testi-text {
+  font-size: 16px;
+  color: #444;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.testi-name {
+  font-size: 18px;
+  font-weight: 700;
+  margin-top: 10px;
+  color: #111;
+}
+
+.testi-pos {
+  font-size: 14px;
+  color: #777;
+}
+
+/* Buttons */
+.testi-buttons {
+  margin-top: 50px;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.testi-btn {
+  width: 55px;
+  height: 50px;
+  border: none;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+  cursor: pointer;
+  font-size: 20px;
+  transition: 0.3s ease;
+}
+
+.arrow-right {
+  background: #05285d;
+  color: #fff;
+}
+
+.testi-btn:hover {
+  transform: translateY(-4px);
+}

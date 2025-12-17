@@ -1,0 +1,164 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap");
+
+.section {
+  position: relative;
+  background: #fff;
+  font-family: "Outfit", sans-serif;
+  padding-top: 10px;
+  margin-top: -40px;
+}
+
+/* ================= STICKY TITLE ================= */
+.stickyBg {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.title {
+  font-size: 85px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.1;
+  color: #111;
+}
+
+/* ================= CARDS ================= */
+.cardsContainer {
+  margin-top: -55vh;
+  position: relative;
+  z-index: 5;
+}
+
+/* CARD BASE */
+.card {
+  width: 50%;
+  min-height: 360px;
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  color: #fff;
+
+  opacity: 0;
+  transform: translateY(150px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.35);
+  transition: transform .45s ease, box-shadow .45s ease;
+  cursor: pointer;
+}
+
+/* ================= IMAGE ================= */
+.cardImage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.cardImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .6s ease;
+}
+
+/* ================= OVERLAY ================= */
+.cardOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(
+    to top,
+    rgba(0,0,0,0.75),
+    rgba(0,0,0,0.25),
+    rgba(0,0,0,0.15)
+  );
+  transition: background .4s ease;
+}
+
+/* ================= CONTENT ================= */
+.cardContent {
+  position: relative;
+  z-index: 3;
+  padding: 40px 45px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.card h3 {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+/* TEXT HIDDEN INITIALLY */
+.card p {
+  font-size: 18px;
+  line-height: 1.6;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: .45s ease;
+}
+
+.card p span {
+  display: block;
+  margin-top: 10px;
+  opacity: 0.9;
+}
+
+/* ================= HOVER EFFECT ================= */
+.card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 22px 50px rgba(0,0,0,0.45);
+}
+
+.card:hover .cardImage img {
+  transform: scale(1.12);
+}
+
+.card:hover .cardOverlay {
+  background: rgba(0,0,0,0.75);
+}
+
+.card:hover p {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ================= BRAND COLORS ================= */
+.blue   { background: #0b4da2; }
+.dark   { background: #444; }
+.purple { background: #0b4da2; }
+.green  { background: #e21e26; }
+
+/* ================= POSITIONING ================= */
+.left {
+  margin: 150px auto 0 6%;
+}
+
+.right {
+  margin: 150px 6% 0 auto;
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 768px) {
+  .card {
+    width: 90%;
+    margin: 100px auto !important;
+    min-height: 320px;
+  }
+
+  .title {
+    font-size: 42px;
+  }
+
+  /* Always show text on mobile */
+  .card p {
+    opacity: 1;
+    transform: none;
+  }
+}

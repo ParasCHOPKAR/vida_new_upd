@@ -1,6 +1,6 @@
 /* SECTION */
 .section {
-  background: #f3f7ff;
+  background: #f6f9fc;
   padding: 80px 20px;
   font-family: "Poppins", sans-serif;
 }
@@ -20,12 +20,15 @@
 
 .topImage {
   width: 100%;
-  max-width: 100%;           /* Allow full width on all screens */
+  max-width: 100%;
   height: 420px;
   border-radius: 18px;
   object-fit: cover;
-  border: 3px solid #0a6dc2;
-  box-shadow: 0 0 25px rgba(10, 109, 194, 0.25);
+
+  border: none;
+  box-shadow: none;
+  background: transparent;
+
   transition: 0.3s ease-in-out;
 }
 
@@ -33,20 +36,23 @@
 .accordion {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
 }
 
 .item {
   background: #ffffff;
   border-radius: 14px;
-  padding: 18px 22px;
-  border-left: 5px solid #cdd9ee;
+  padding: 20px 24px;
+
+  /* subtle neutral accent */
+  border-left: 4px solid #e2e2e2;
+
   transition: all 0.3s ease;
 }
 
 .item:hover {
-  border-left-color: #0a6dc2;
-  background: #f8fbff;
+  border-left-color: #444;
+  background: #f9f9f9;
 }
 
 /* HEADER */
@@ -60,14 +66,15 @@
 .header h3 {
   font-size: 20px;
   font-weight: 600;
-  color: #0b2c5f;
+  color: #444;   /* 🔥 changed */
 }
 
 .icon {
-  font-size: 30px;
-  font-weight: 800;
-  color: #0a6dc2;
-  transition: 0.25s ease;
+  font-size: 28px;
+  font-weight: 700;
+  color: #444;   /* 🔥 changed */
+
+  transition: transform 0.25s ease, color 0.25s ease;
 }
 
 /* CONTENT */
@@ -79,8 +86,9 @@
 }
 
 .contentInner {
-  padding: 14px 5px;
-  color: #444;
+  padding: 14px 6px;
+  color: #444;   /* 🔥 changed */
+
   white-space: pre-line;
   line-height: 1.75;
   font-size: 16px;
@@ -101,23 +109,21 @@
   }
 
   .header h3 {
-    font-size: 19px;
+    font-size: 18px;
   }
 }
 
 /* MOBILE */
 @media (max-width: 768px) {
-
   .topImageBox {
     width: 100%;
     margin: 0 auto 30px auto;
-    display: block;              /* Fix: Ensures image always shows */
+    display: block;
   }
 
   .topImage {
     width: 100%;
-    height: 240px;               /* More mobile-friendly */
-    max-width: 100%;
+    height: 240px;
     border-radius: 14px;
   }
 
@@ -130,7 +136,7 @@
   }
 
   .icon {
-    font-size: 26px;
+    font-size: 24px;
   }
 
   .contentInner {
@@ -141,7 +147,7 @@
 /* SMALL PHONES */
 @media (max-width: 480px) {
   .topImage {
-    height: 180px;               /* Perfect for small screens */
+    height: 180px;
   }
 
   .item {

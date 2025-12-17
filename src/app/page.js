@@ -2,92 +2,104 @@
 
 import React from "react";
 import styles from "./page.module.css";
+
 import Loader from "./components/Loader";
 import HomeAbout from "./components/home_about";
 import VidaProductsAccordion from "./components/VidaProductsAccordion";
 import CertificateSection from "./components/Certificate";
 import VideoSection from "./components/video";
+import TestimonialSection from "./components/TestimonialSection";
+import Second from "./components/Second"; // ✅ ADDED
+import SolarScrollShowcase from "./components/SolarScrollShowcase"; // ✅ ADD
+import VidaTabsSection from "./components/VidaTabsSection";
+import VidaAwardsSection from "./components/VidaAwardsSection";
+
 
 
 
 export default function Home() {
   return (
     <>
-      <Loader />  {/* 🔥 ADDED HERE */}
+      <Loader />
 
       <main className={styles.main}>
 
-        {/* ---------------- HERO SECTION ---------------- */}
-        <section className={styles.hero}>
+        {/* ================= HERO SECTION ================= */}
+<section className={styles.hero}>
 
-          {/* Left Content */}
-          <div className={styles.left}>
-            <p className={styles.smallText}>— About VIDA Life Sciences</p>
+  {/* ===== BACKGROUND VIDEO ===== */}
+  <div className={styles.heroVideo}>
+    <video
+      src="/video/video_02.mp4"
+      autoPlay
+      muted
+      loop
+      playsInline
+    />
+  </div>
 
-            <h1 className={styles.title}>About VIDA Life Sciences</h1>
+  {/* LEFT CONTENT */}
+  <div className={styles.left}>
+    <span className={styles.smallText}>
+      Certified Healthcare Partner
+    </span>
 
-            <p className={styles.subtitle}>
-              VIDA LIFE SCIENCES PVT. LTD. was launched on 26th Sep 2011 by 
-              Mr. Onkar Yadav and Mr. Dhananjay Sawant as a healthcare equipment 
-              and service provider. Vida has shown exponential growth from its 
-              inception and now manufactures and delivers a wide range of quality 
-              hospital equipment and services across the world.
-            </p>
+    <h1 className={styles.title}>
+      VIDA <span>Life Sciences</span>
+    </h1>
 
-            <button className={styles.cta}>Learn More</button>
-          </div>
+    {/* 🔥 SLOGAN ONLY */}
+    <p className={styles.subtitle}>
+      Engineering Healthcare with Purpose & Precision
+    </p>
 
-          {/* Right Image Slider */}
-          <div className={styles.sliderWrapper}>
-            <div className={styles.slider}>
-              <div className={styles.slideTrack}>
-                <img src="/pro_pic/hero_01.jpg" />
-                <img src="/pro_pic/hero_02.jpg" />
-                <img src="/pro_pic/hero_03.jpg" />
-                <img src="/pro_pic/hero_04.jpg" />
-              </div>
-            </div>
-          </div>
+    <div className={styles.ctaGroup}>
+      <button className={styles.ctaPrimary}>Learn More</button>
+      <button className={styles.ctaSecondary}>Contact Us</button>
+    </div>
+  </div>
 
-        </section>
+  {/* RIGHT IMAGE */}
+  <div className={styles.imageWrapper}>
+    <img
+      src="/images/hero_01111.webp"
+      alt="VIDA Medical Equipment"
+      className={styles.heroImage}
+    />
+  </div>
 
-        {/* FEATURES OVERLAY */}
-        <div className={styles.featuresWrapper}>
-          <section className={styles.features}>
-            <div className={styles.featureBox}>
-              <h3>Professional Staff</h3>
-              <p>Highly skilled experts across all departments.</p>
-            </div>
+</section>
 
-            <div className={styles.featureBox}>
-              <h3>Affordable Prices</h3>
-              <p>Best-in-class health solutions at optimal cost.</p>
-            </div>
 
-            <div className={styles.featureBox}>
-              <h3>Great Services</h3>
-              <p>Commitment to quality and excellence.</p>
-            </div>
+        {/* ================= CASE STUDY SLIDER ================= */}
+        <Second />   {/* 🔥 SLIDER ADDED HERE */}
 
-            <div className={styles.featureBox}>
-              <h3>Best Consultation</h3>
-              <p>Guidance from experienced specialists.</p>
-            </div>
-          </section>
-        </div>
 
-        {/* HOME ABOUT SECTION */}
+        {/* ================= SCROLL SHOWCASE ================= */}
+<SolarScrollShowcase />
+
+        {/* ================= HOME ABOUT ================= */}
         <HomeAbout />
 
-        {/* VIDA PRODUCTS ACCORDION */}
+        {/* ================= PRODUCTS ACCORDION ================= */}
         <VidaProductsAccordion />
 
-        
-<VideoSection />
+        {/* ================= VIDEO ================= */}
+        {/* <VideoSection /> */}
 
 
+            {/* ================= VIDA TABS SECTION (NEW) ================= */}
+        <VidaTabsSection />
+
+
+    {/* ================= VIDA AWARDS / SOLUTIONS ================= */}
+        <VidaAwardsSection />
+
+        {/* ================= TESTIMONIAL ================= */}
+        <TestimonialSection />
+
+        {/* ================= CERTIFICATE ================= */}
         <CertificateSection />
-
 
       </main>
     </>

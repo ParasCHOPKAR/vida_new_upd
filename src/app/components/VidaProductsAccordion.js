@@ -10,15 +10,13 @@ export default function VidaProductsAccordion() {
   const iconRefs = useRef([]);
 
   const colors = {
-    blue: "#0071CE",
-    red: "#E21E26",
-    lightBlue: "#62A8E0",
-    textDark: "#1A1A1A",
+    text: "#444",
+    lightBorder: "#e2e2e2",
   };
 
   const items = [
     {
-      title: "Manufacturer of All Hospital SS 304/316L Furniture",
+      title: "Manufacturer of All Hospital SS 304 / 316L Furniture",
       content: `
 • Autoclave Horizontal / Vertical
 • All CSSD Equipments
@@ -26,7 +24,7 @@ export default function VidaProductsAccordion() {
 • Automatic Bed Pan Washer Disinfector
 • S/D DD Instrument & Catheter Dryer
 • Different types of Scrub Unit
-• Endoscopy Dryer/Cabinet
+• Endoscopy Dryer / Cabinet
 • Baby Wash Sink
 • Pigeon Rack
 • Swab Count Holder
@@ -35,14 +33,14 @@ export default function VidaProductsAccordion() {
 • Inter Locking Pass Box
 • Catheter Wash Station
 `,
-      image: "/pro_pic/about_03.jpg",
+      image: "/images/missio_vision.jpg",
     },
     {
       title: "Research & Development",
       content: `
-Our continuous R&D ensures innovative, safe, durable and world-class hospital equipment solutions.
+Our continuous R&D ensures innovative, safe, durable, and world-class hospital equipment solutions.
 `,
-      image: "/pro_pic/about_04.jpg",
+      image: "/images/hero_02_bg_remove.png",
     },
     {
       title: "Services",
@@ -56,7 +54,7 @@ Our continuous R&D ensures innovative, safe, durable and world-class hospital eq
     {
       title: "Management & Ownership",
       content: `
-Led by experienced leaders, VIDA ensures superior product quality and global standards.
+Led by experienced leaders, VIDA ensures superior product quality and adherence to global standards.
 `,
       image: "/pro_pic/about_06.jpg",
     },
@@ -70,18 +68,15 @@ Led by experienced leaders, VIDA ensures superior product quality and global sta
       const outer = contentRefs.current[i];
       const inner = wrapperRefs.current[i];
       const icon = iconRefs.current[i];
-
       if (!outer || !inner) return;
 
       const height = inner.scrollHeight;
 
       if (i === index && isOpening) {
         gsap.to(outer, { height, opacity: 1, duration: 0.4 });
-        icon.style.color = colors.red;
         icon.innerHTML = "–";
       } else {
         gsap.to(outer, { height: 0, opacity: 0, duration: 0.35 });
-        icon.style.color = colors.blue;
         icon.innerHTML = "+";
       }
     });
@@ -91,22 +86,22 @@ Led by experienced leaders, VIDA ensures superior product quality and global sta
     <section
       style={{
         width: "100%",
-        padding: "60px 5%",  // Reduced padding for mobile width
+        padding: "60px 5%",
         background: "#ffffff",
-        color: colors.textDark,
+        color: colors.text,
         display: "flex",
         flexDirection: "column",
         gap: "40px",
       }}
     >
       {/* HEADING */}
-      <div style={{ width: "100%" }}>
+      <div>
         <h2
           style={{
-            fontSize: "46px",
+            fontSize: "44px",
             fontWeight: 700,
             margin: 0,
-            color: colors.blue,
+            color: colors.text,
           }}
         >
           VIDA Hospital Solutions
@@ -114,62 +109,49 @@ Led by experienced leaders, VIDA ensures superior product quality and global sta
 
         <p
           style={{
-            marginTop: "12px",
+            marginTop: "10px",
             fontSize: "18px",
-            color: colors.red,
+            color: colors.text,
             lineHeight: 1.5,
           }}
         >
-          Leading the future of stainless-steel medical furniture & technology.
+          Precision-engineered stainless steel solutions for modern healthcare.
         </p>
       </div>
 
-      {/* GRID LAYOUT */}
+      {/* GRID */}
       <div
         className="vida-grid"
         style={{
           display: "grid",
           gridTemplateColumns: "1fr 0.9fr",
           gap: "60px",
-          width: "100%",
         }}
       >
         {/* LEFT – ACCORDION */}
-        <div
-          className="accordion-left"
-          style={{
-            width: "100%",
-            display: "flex",
-            flexDirection: "column",
-            gap: "18px",
-          }}
-        >
+        <div className="accordion-left">
           {items.map((item, i) => (
             <div
               key={i}
               style={{
-                borderBottom: `1px solid ${colors.lightBlue}`,
+                borderBottom: `1px solid ${colors.lightBorder}`,
                 padding: "18px 0",
-                width: "100%",
               }}
             >
-              {/* Header */}
               <div
                 onClick={() => toggleAccordion(i)}
                 style={{
                   display: "flex",
                   justifyContent: "space-between",
-                  alignItems: "center",
                   cursor: "pointer",
-                  width: "100%",
                 }}
               >
                 <h3
                   style={{
                     margin: 0,
-                    fontSize: "19px",
+                    fontSize: "18px",
                     fontWeight: 600,
-                    color: colors.blue,
+                    color: colors.text,
                     width: "85%",
                   }}
                 >
@@ -179,34 +161,26 @@ Led by experienced leaders, VIDA ensures superior product quality and global sta
                 <span
                   ref={(el) => (iconRefs.current[i] = el)}
                   style={{
-                    fontSize: "28px",
+                    fontSize: "26px",
                     fontWeight: 600,
-                    color: colors.blue,
-                    width: "15%",
-                    textAlign: "right",
+                    color: colors.text,
                   }}
                 >
                   +
                 </span>
               </div>
 
-              {/* Content */}
               <div
                 ref={(el) => (contentRefs.current[i] = el)}
-                style={{
-                  height: 0,
-                  opacity: 0,
-                  overflow: "hidden",
-                }}
+                style={{ height: 0, opacity: 0, overflow: "hidden" }}
               >
                 <div
                   ref={(el) => (wrapperRefs.current[i] = el)}
                   style={{
-                    whiteSpace: "pre-line",
                     padding: "14px 0",
-                    lineHeight: 1.6,
+                    lineHeight: 1.7,
                     fontSize: "16px",
-                    color: colors.textDark,
+                    whiteSpace: "pre-line",
                   }}
                 >
                   {item.content}
@@ -216,16 +190,14 @@ Led by experienced leaders, VIDA ensures superior product quality and global sta
           ))}
         </div>
 
-        {/* RIGHT – IMAGE PREVIEW (HIDDEN ON MOBILE) */}
-        <div className="vida-image-box" style={{ display: "flex", justifyContent: "center" }}>
+        {/* RIGHT – IMAGE (DESKTOP ONLY) */}
+        <div className="vida-image-box" style={{ display: "flex" }}>
           <div
             style={{
               width: "100%",
-              height: "500px",
-              borderRadius: "20px",
+              height: "480px",
+              borderRadius: "18px",
               overflow: "hidden",
-              border: `3px solid ${colors.blue}`,
-              boxShadow: `0 0 24px rgba(0,113,206,0.35)`,
             }}
           >
             <img
@@ -237,28 +209,14 @@ Led by experienced leaders, VIDA ensures superior product quality and global sta
         </div>
       </div>
 
-      {/* RESPONSIVE CSS */}
+      {/* RESPONSIVE */}
       <style>{`
         @media (max-width: 992px) {
           .vida-grid {
             grid-template-columns: 1fr;
-            gap: 30px;
           }
-
           .vida-image-box {
-            display: none !important;
-          }
-
-          h2 {
-            font-size: 36px !important;
-          }
-
-          section {
-            padding: 40px 4% !important;
-          }
-
-          .accordion-left {
-            width: 100% !important;
+            display: none;
           }
         }
 
@@ -266,10 +224,6 @@ Led by experienced leaders, VIDA ensures superior product quality and global sta
           h2 { font-size: 30px !important; }
           p { font-size: 15px !important; }
           h3 { font-size: 16px !important; }
-
-          section {
-            padding: 35px 4% !important;
-          }
         }
       `}</style>
     </section>
