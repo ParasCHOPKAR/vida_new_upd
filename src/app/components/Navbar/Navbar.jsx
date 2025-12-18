@@ -8,6 +8,7 @@ import "./Navbar.css";
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [prodOpen, setProdOpen] = useState(false);
+  const [aboutOpen, setAboutOpen] = useState(false);
 
   useEffect(() => {
     const nav = document.querySelector(".navbar");
@@ -40,8 +41,18 @@ export default function Navbar() {
           {/* CENTER */}
           <ul className="nav-links">
             <li><Link href="/">Home</Link></li>
-            <li><Link href="/about">About</Link></li>
 
+            {/* ABOUT DROPDOWN */}
+            <li className="dropdown">
+              <span className="dropdown-title">About ▾</span>
+              <ul className="dropdown-menu">
+        
+                <li><Link href="/about">Our History</Link></li>
+                <li><Link href="/director">Our Directors</Link></li>
+              </ul>
+            </li>
+
+            {/* PRODUCTS */}
             <li className="dropdown">
               <span className="dropdown-title">Products ▾</span>
               <ul className="dropdown-menu">
@@ -69,12 +80,14 @@ export default function Navbar() {
 
             <button className="menu-btn" onClick={() => setOpen(true)}>☰</button>
           </div>
-
         </div>
       </nav>
 
       {/* OVERLAY */}
-      <div className={`overlay ${open ? "show" : ""}`} onClick={() => setOpen(false)} />
+      <div
+        className={`overlay ${open ? "show" : ""}`}
+        onClick={() => setOpen(false)}
+      />
 
       {/* SIDEBAR */}
       <aside className={`sidebar ${open ? "open" : ""}`}>
@@ -82,8 +95,24 @@ export default function Navbar() {
 
         <ul className="sidebar-links">
           <li><Link href="/" onClick={() => setOpen(false)}>Home</Link></li>
-          <li><Link href="/about" onClick={() => setOpen(false)}>About</Link></li>
 
+          {/* MOBILE ABOUT DROPDOWN */}
+          <li>
+            <button
+              className="mobile-dropdown-btn"
+              onClick={() => setAboutOpen(!aboutOpen)}
+            >
+              About {aboutOpen ? "▴" : "▾"}
+            </button>
+
+            <ul className={`mobile-dropdown ${aboutOpen ? "show" : ""}`}>
+              <li><Link href="/about" onClick={() => setOpen(false)}>About Us</Link></li>
+              <li><Link href="/about/our-history" onClick={() => setOpen(false)}>Our History</Link></li>
+              <li><Link href="/about/our-directors" onClick={() => setOpen(false)}>Our Directors</Link></li>
+            </ul>
+          </li>
+
+          {/* MOBILE PRODUCTS */}
           <li>
             <button
               className="mobile-dropdown-btn"
@@ -105,7 +134,11 @@ export default function Navbar() {
           </li>
 
           <li className="sidebar-cta-wrap">
-            <Link href="/contact" className="sidebar-cta-btn" onClick={() => setOpen(false)}>
+            <Link
+              href="/contact"
+              className="sidebar-cta-btn"
+              onClick={() => setOpen(false)}
+            >
               Contact Us
             </Link>
           </li>

@@ -38,7 +38,7 @@ export default function Home() {
     />
   </div>
 
-  {/* LEFT CONTENT */}
+  {/* ===== LEFT CONTENT ===== */}
   <div className={styles.left}>
     <span className={styles.smallText}>
       Certified Healthcare Partner
@@ -48,7 +48,6 @@ export default function Home() {
       VIDA <span>Life Sciences</span>
     </h1>
 
-    {/* 🔥 SLOGAN ONLY */}
     <p className={styles.subtitle}>
       Engineering Healthcare with Purpose & Precision
     </p>
@@ -59,16 +58,17 @@ export default function Home() {
     </div>
   </div>
 
-  {/* RIGHT IMAGE */}
+  {/* ===== RIGHT IMAGE AUTO SLIDER ===== */}
   <div className={styles.imageWrapper}>
-    <img
-      src="/images/hero_01111.webp"
-      alt="VIDA Medical Equipment"
-      className={styles.heroImage}
-    />
+    <div className={styles.imageSlider}>
+      <img src="/pro_pic/bg_remove_01.png" alt="Medical Equipment 1" />
+      <img src="/pro_pic/bg_remove_04.png" alt="Medical Equipment 2" />
+      <img src="/pro_pic/bg_remove_06.png" alt="Medical Equipment 3" />
+    </div>
   </div>
 
 </section>
+
 
 
         {/* ================= CASE STUDY SLIDER ================= */}

@@ -32,15 +32,15 @@ export default function VidaProductsAccordion() {
 • Dirty Utility Sink
 • Inter Locking Pass Box
 • Catheter Wash Station
-`,
-      image: "/images/missio_vision.jpg",
+      `,
+      image: "/pro_pic/bg_remove_04.png",
     },
     {
       title: "Research & Development",
       content: `
 Our continuous R&D ensures innovative, safe, durable, and world-class hospital equipment solutions.
-`,
-      image: "/images/hero_02_bg_remove.png",
+      `,
+      image: "/pro_pic/bg_remove_05.png",
     },
     {
       title: "Services",
@@ -48,15 +48,15 @@ Our continuous R&D ensures innovative, safe, durable, and world-class hospital e
 • Equipment Maintenance Workshops
 • AMC / CMC
 • Healthcare Training
-`,
-      image: "/pro_pic/about_05.jpg",
+      `,
+      image: "/pro_pic/bg_remove_06.png",
     },
     {
       title: "Management & Ownership",
       content: `
 Led by experienced leaders, VIDA ensures superior product quality and adherence to global standards.
-`,
-      image: "/pro_pic/about_06.jpg",
+      `,
+      image: "/pro_pic/bg_remove_07.png",
     },
   ];
 
@@ -191,19 +191,34 @@ Led by experienced leaders, VIDA ensures superior product quality and adherence 
         </div>
 
         {/* RIGHT – IMAGE (DESKTOP ONLY) */}
-        <div className="vida-image-box" style={{ display: "flex" }}>
+        <div
+          className="vida-image-box"
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+          }}
+        >
           <div
             style={{
-              width: "100%",
-              height: "480px",
+              width: "75%",      // ✅ UPDATED
+              height: "91%",     // ✅ UPDATED
               borderRadius: "18px",
               overflow: "hidden",
             }}
           >
             <img
-              src={activeIndex !== null ? items[activeIndex].image : items[0].image}
+              src={
+                activeIndex !== null
+                  ? items[activeIndex].image
+                  : items[0].image
+              }
               alt="Preview"
-              style={{ width: "100%", height: "100%", objectFit: "cover" }}
+              style={{
+                width: "100%",
+                height: "100%",
+                objectFit: "contain",
+              }}
             />
           </div>
         </div>

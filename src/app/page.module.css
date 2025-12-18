@@ -2,16 +2,6 @@
 .hero {
   width: 100%;
   min-height: 720px;
-
-  /* fallback background if video fails */
-  background: linear-gradient(
-    120deg,
-    #ffffff 0%,
-    #f4f9fc 35%,
-    #eef6f9 70%,
-    #e8f3f6 100%
-  );
-
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -28,43 +18,42 @@
   position: absolute;
   inset: 0;
   z-index: 0;
-  overflow: hidden;
 }
 
 .heroVideo video {
   width: 100%;
   height: 100%;
   object-fit: cover;
-
-  /* calm medical motion */
   filter: brightness(1.15) contrast(0.95) saturate(0.9);
 }
 
-/* ================= WHITE GLASS OVERLAY ================= */
+/* ================= GLASS OVERLAY ================= */
 .hero::before {
   content: "";
   position: absolute;
   inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.85),
+    rgba(255, 255, 255, 0.65),
+    rgba(255, 255, 255, 0.05)
 
-  /* white translucency */
-  background: rgba(255, 255, 255, 0.78);
-
+   
+  );
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
-
   z-index: 1;
 }
 
 /* ================= LEFT CONTENT ================= */
 .left {
   max-width: 650px;
-  color: #0f2c44;
   z-index: 2;
   position: relative;
+  color: #0f2c44;
 }
 
 .smallText {
-  display: inline-block;
   font-size: 14px;
   letter-spacing: 2px;
   font-weight: 600;
@@ -73,7 +62,6 @@
   text-transform: uppercase;
 }
 
-/* MAIN HEADING */
 .title {
   font-size: 54px;
   line-height: 1.15;
@@ -86,7 +74,6 @@
   color: #2aaab4;
 }
 
-/* DESCRIPTION */
 .subtitle {
   font-size: 16.8px;
   line-height: 1.8;
@@ -104,13 +91,13 @@
 .ctaPrimary {
   padding: 15px 34px;
   background: linear-gradient(135deg, #39c6cf, #2aaab4);
-  color: #ffffff;
+  color: #fff;
   border: none;
   border-radius: 32px;
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.35s ease;
+  transition: 0.35s;
 }
 
 .ctaPrimary:hover {
@@ -127,34 +114,50 @@
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.35s ease;
 }
 
 .ctaSecondary:hover {
   background: rgba(42, 170, 180, 0.08);
 }
 
-/* ================= RIGHT IMAGE ================= */
+/* ================= RIGHT IMAGE SLIDER ================= */
 .imageWrapper {
   flex: 1;
-  display: flex;
-  align-items: flex-end;
-  justify-content: flex-end;
-
   position: relative;
   z-index: 2;
-
-  padding-bottom: 20px;
-  margin-right: -120px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
 }
 
-.heroImage {
-  width: 800px;
-  max-width: none;
-  object-fit: contain;
+.imageSlider {
+  position: relative;
+  width: 600px;
+  height: 520px;
+}
 
+.imageSlider img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  object-fit: contain;
+  opacity: 0;
+  animation: heroFade 12s infinite;
   filter: drop-shadow(0 20px 30px rgba(0,0,0,0.22));
-  transform: translateY(50px);
+}
+
+/* Image Timing */
+.imageSlider img:nth-child(1) { animation-delay: 0s; }
+.imageSlider img:nth-child(2) { animation-delay: 4s; }
+.imageSlider img:nth-child(3) { animation-delay: 8s; }
+
+/* ================= IMAGE FADE ANIMATION ================= */
+@keyframes heroFade {
+  0%   { opacity: 0; transform: translateY(40px); }
+  10%  { opacity: 1; transform: translateY(0); }
+  30%  { opacity: 1; }
+  40%  { opacity: 0; transform: translateY(-20px); }
+  100% { opacity: 0; }
 }
 
 /* ================= RESPONSIVE ================= */
@@ -167,8 +170,6 @@
 
   .imageWrapper {
     justify-content: center;
-    margin-right: 0;
-    padding-bottom: 0;
   }
 
   .ctaGroup {
@@ -176,7 +177,6 @@
   }
 }
 
-/* Disable video on mobile (performance) */
 @media (max-width: 768px) {
   .heroVideo {
     display: none;
@@ -188,7 +188,8 @@
     font-size: 38px;
   }
 
-  .heroImage {
+  .imageSlider {
     width: 360px;
+    height: 360px;
   }
 }
