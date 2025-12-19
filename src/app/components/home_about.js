@@ -16,6 +16,24 @@ export default function HomeAbout() {
             Wellness • Care • Surgery • Health • Wellness • Surgery • Health •
             Medical • Wellness • Care • Surgery • Health • Medical • Wellness •
             Care • Surgery • Health • Wellness •
+               Surgery • Health • Medical • Wellness • Care • Surgery • Health •
+            Medical • Wellness • Care • Surgery • Health • Wellness • Surgery •
+            Health • Medical • Wellness • Care • Surgery • Health • Medical •
+            Wellness • Care • Surgery • Health • Wellness • Surgery • Health •
+            Medical • Wellness • Care • Surgery • Health • Medical • Wellness •
+            Care • Surgery • Health • Wellness •
+               Surgery • Health • Medical • Wellness • Care • Surgery • Health •
+            Medical • Wellness • Care • Surgery • Health • Wellness • Surgery •
+            Health • Medical • Wellness • Care • Surgery • Health • Medical •
+            Wellness • Care • Surgery • Health • Wellness • Surgery • Health •
+            Medical • Wellness • Care • Surgery • Health • Medical • Wellness •
+            Care • Surgery • Health • Wellness •
+               Surgery • Health • Medical • Wellness • Care • Surgery • Health •
+            Medical • Wellness • Care • Surgery • Health • Wellness • Surgery •
+            Health • Medical • Wellness • Care • Surgery • Health • Medical •
+            Wellness • Care • Surgery • Health • Wellness • Surgery • Health •
+            Medical • Wellness • Care • Surgery • Health • Medical • Wellness •
+            Care • Surgery • Health • Wellness •
           </p>
         </div>
       </div>

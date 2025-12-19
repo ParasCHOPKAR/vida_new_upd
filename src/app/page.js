@@ -13,6 +13,9 @@ import Second from "./components/Second"; // ✅ ADDED
 import SolarScrollShowcase from "./components/SolarScrollShowcase"; // ✅ ADD
 import VidaTabsSection from "./components/VidaTabsSection";
 import VidaAwardsSection from "./components/VidaAwardsSection";
+import IndustriesSection from "./components/IndustriesSection";
+import IndiaPresenceSection from "./components/IndiaPresenceSection";
+import SolutionsSection from "./components/SolutionsSection";
 
 
 
@@ -58,28 +61,18 @@ export default function Home() {
     </div>
   </div>
 
-  {/* ===== RIGHT IMAGE AUTO SLIDER ===== */}
-  <div className={styles.imageWrapper}>
-    <div className={styles.imageSlider}>
-      <img src="/pro_pic/bg_remove_01.png" alt="Medical Equipment 1" />
-      <img src="/pro_pic/bg_remove_04.png" alt="Medical Equipment 2" />
-      <img src="/pro_pic/bg_remove_06.png" alt="Medical Equipment 3" />
-    </div>
-  </div>
 
 </section>
 
 
 
-        {/* ================= CASE STUDY SLIDER ================= */}
-        <Second />   {/* 🔥 SLIDER ADDED HERE */}
+      
 
-
-        {/* ================= SCROLL SHOWCASE ================= */}
-<SolarScrollShowcase />
 
         {/* ================= HOME ABOUT ================= */}
         <HomeAbout />
+            {/* ================= HOME ABOUT ================= */}
+        <IndustriesSection/>
 
         {/* ================= PRODUCTS ACCORDION ================= */}
         <VidaProductsAccordion />
@@ -92,14 +85,17 @@ export default function Home() {
         <VidaTabsSection />
 
 
+
+        <IndiaPresenceSection/>
+
+
     {/* ================= VIDA AWARDS / SOLUTIONS ================= */}
-        <VidaAwardsSection />
+        {/* <VidaAwardsSection /> */}
+     <SolutionsSection/>
 
         {/* ================= TESTIMONIAL ================= */}
         <TestimonialSection />
 
-        {/* ================= CERTIFICATE ================= */}
-        <CertificateSection />
 
       </main>
     </>

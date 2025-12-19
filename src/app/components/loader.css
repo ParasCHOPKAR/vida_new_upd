@@ -38,6 +38,17 @@
   display: block;
 }
 
+
+/* SHUTTER OPENER */
+.loader-shutter {
+  position: absolute;
+  inset: 0;
+  background: #ffffff;
+  z-index: 20;
+  transform: translateY(0);
+  pointer-events: none;
+}
+
 /* STRUCTURE LINES */
 .loader-svg * {
   stroke: #8aa6c4;

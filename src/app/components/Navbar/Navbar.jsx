@@ -1,149 +1,161 @@
 "use client";
 
-import { useState, useEffect } from "react";
 import Link from "next/link";
-import { FaRegCommentDots } from "react-icons/fa";
+import { FaPlus } from "react-icons/fa";
+import { FiMessageCircle, FiCheckSquare, FiAward } from "react-icons/fi";
 import "./Navbar.css";
 
 export default function Navbar() {
-  const [open, setOpen] = useState(false);
-  const [prodOpen, setProdOpen] = useState(false);
-  const [aboutOpen, setAboutOpen] = useState(false);
-
-  useEffect(() => {
-    const nav = document.querySelector(".navbar");
-    const onScroll = () => {
-      window.scrollY > 60
-        ? nav.classList.add("scrolled")
-        : nav.classList.remove("scrolled");
-    };
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   return (
     <>
-      {/* NAVBAR */}
-      <nav className="navbar">
-        <div className="nav-container">
-
-          {/* LEFT */}
-          <div className="nav-left">
-            <Link href="/">
-              <img
-                src="/images/logo_bg_removed.png"
-                alt="VIDA Life Sciences"
-                className="logo"
-              />
-            </Link>
+      {/* ================= TOP INFO BAR ================= */}
+      <div className="top-bar">
+        <div className="top-container">
+          {/* LOGO */}
+          <div className="top-left">
+            <img
+              src="/images/logo_bg_removed.png"
+              alt="VIDA Life Sciences"
+              className="top-logo"
+            />
           </div>
 
-          {/* CENTER */}
-          <ul className="nav-links">
-            <li><Link href="/">Home</Link></li>
+          {/* FEATURES */}
+          <div className="top-right">
+            <div className="feature">
+              <span className="icon">
+                <FiMessageCircle />
+              </span>
+              <p>
+                <strong>24/7</strong>
+                Customer Service
+              </p>
+            </div>
 
-            {/* ABOUT DROPDOWN */}
-            <li className="dropdown">
-              <span className="dropdown-title">About ▾</span>
-              <ul className="dropdown-menu">
-        
-                <li><Link href="/about">Our History</Link></li>
-                <li><Link href="/director">Our Directors</Link></li>
-              </ul>
-            </li>
+            <div className="feature">
+              <span className="icon">
+                <FiCheckSquare />
+              </span>
+              <p>
+                <strong>ISO 9001</strong>
+                Certification Company
+              </p>
+            </div>
 
-            {/* PRODUCTS */}
-            <li className="dropdown">
-              <span className="dropdown-title">Products ▾</span>
-              <ul className="dropdown-menu">
-                <li><Link href="/products/CSSD-Equipments">CSSD Equipments</Link></li>
-                <li><Link href="/products/CSSD-SS-Furniture">CSSD SS Furniture</Link></li>
-                <li><Link href="/products/Automatic-Bed-Pan-Washer-Disinfector">Automatic Bed Pan Washer Disinfector</Link></li>
-                <li><Link href="/products/Manual-Bed-Pan-Washer-Disinfector">Manual Bed Pan Washer Disinfector</Link></li>
-                <li><Link href="/products/Hospital-SS-Furniture">Hospital SS Furniture</Link></li>
-                <li><Link href="/products/Horizontal-Autoclave">Horizontal Autoclave</Link></li>
-                <li><Link href="/products/ETO-Sterilizer">E.T.O. Sterilizer</Link></li>
-                <li><Link href="/products/CSSD-Project">CSSD Project</Link></li>
-              </ul>
-            </li>
-
-            <li><Link href="/services">Services</Link></li>
-            <li><Link href="/contact">Contact</Link></li>
-          </ul>
-
-          {/* RIGHT */}
-          <div className="nav-right">
-            <Link href="/contact" className="cta-btn">
-              <FaRegCommentDots />
-              Send Us a Message
-            </Link>
-
-            <button className="menu-btn" onClick={() => setOpen(true)}>☰</button>
+            <div className="feature">
+              <span className="icon">
+                <FiAward />
+              </span>
+              <p>
+                <strong>Qualified</strong>
+                Expert Professional
+              </p>
+            </div>
           </div>
         </div>
-      </nav>
+      </div>
 
-      {/* OVERLAY */}
-      <div
-        className={`overlay ${open ? "show" : ""}`}
-        onClick={() => setOpen(false)}
-      />
+      {/* ================= MAIN NAVBAR ================= */}
+      <div className="nav-overlap-wrapper">
+        <nav className="main-nav">
+          <div className="nav-container">
+            <ul className="nav-links">
+              <li>
+                <Link href="/">Home</Link>
+              </li>
 
-      {/* SIDEBAR */}
-      <aside className={`sidebar ${open ? "open" : ""}`}>
-        <button className="close-sidebar" onClick={() => setOpen(false)}>✕</button>
+              {/* ABOUT DROPDOWN */}
+              <li className="has-dropdown">
+                <Link href="/about">
+                  About <span className="dropdown-icon">▾</span>
+                </Link>
 
-        <ul className="sidebar-links">
-          <li><Link href="/" onClick={() => setOpen(false)}>Home</Link></li>
+                <ul className="dropdown">
+                  <li>
+                    <Link href="/about">About Us</Link>
+                  </li>
+                  <li>
+                    <Link href="/about/certificate">
+                      Our Certificate
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/our_history">
+                      Our History
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/about/directors">
+                      Our Directors
+                    </Link>
+                  </li>
+                </ul>
+              </li>
 
-          {/* MOBILE ABOUT DROPDOWN */}
-          <li>
-            <button
-              className="mobile-dropdown-btn"
-              onClick={() => setAboutOpen(!aboutOpen)}
-            >
-              About {aboutOpen ? "▴" : "▾"}
-            </button>
+              {/* PRODUCTS DROPDOWN */}
+              <li className="has-dropdown">
+                <Link href="/products">
+                  Products <span className="dropdown-icon">▾</span>
+                </Link>
 
-            <ul className={`mobile-dropdown ${aboutOpen ? "show" : ""}`}>
-              <li><Link href="/about" onClick={() => setOpen(false)}>About Us</Link></li>
-              <li><Link href="/about/our-history" onClick={() => setOpen(false)}>Our History</Link></li>
-              <li><Link href="/about/our-directors" onClick={() => setOpen(false)}>Our Directors</Link></li>
+                <ul className="dropdown">
+                  <li>
+                    <Link href="/products/cssd-equipments">
+                      CSSD Equipments
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/products/cssd-ss-furniture">
+                      CSSD SS Furniture
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/products/automatic-bed-pan-washer">
+                      Automatic Bed Pan Washer Disinfector
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/products/manual-bed-pan-washer">
+                      Manual Bed Pan Washer Disinfector
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/products/hospital-ss-furniture">
+                      Hospital SS Furniture
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/products/horizontal-autoclave">
+                      Horizontal Autoclave
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/products/eto-sterilizer">
+                      E.T.O. Sterilizer
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/products/cssd-project">
+                      CSSD Project
+                    </Link>
+                  </li>
+                </ul>
+              </li>
+
+              <li>
+                <Link href="/contact">Contact Us</Link>
+              </li>
             </ul>
-          </li>
 
-          {/* MOBILE PRODUCTS */}
-          <li>
-            <button
-              className="mobile-dropdown-btn"
-              onClick={() => setProdOpen(!prodOpen)}
-            >
-              Products {prodOpen ? "▴" : "▾"}
-            </button>
-
-            <ul className={`mobile-dropdown ${prodOpen ? "show" : ""}`}>
-              <li><Link href="/products" onClick={() => setOpen(false)}>View All Products</Link></li>
-              <li><Link href="/products/CSSD-Equipments" onClick={() => setOpen(false)}>CSSD Equipments</Link></li>
-              <li><Link href="/products/CSSD-SS-Furniture" onClick={() => setOpen(false)}>CSSD SS Furniture</Link></li>
-              <li><Link href="/products/Automatic-Bed-Pan-Washer-Disinfector" onClick={() => setOpen(false)}>Automatic Bed Pan Washer</Link></li>
-              <li><Link href="/products/Manual-Bed-Pan-Washer-Disinfector" onClick={() => setOpen(false)}>Manual Bed Pan Washer</Link></li>
-              <li><Link href="/products/Hospital-SS-Furniture" onClick={() => setOpen(false)}>Hospital SS Furniture</Link></li>
-              <li><Link href="/products/Horizontal-Autoclave" onClick={() => setOpen(false)}>Horizontal Autoclave</Link></li>
-              <li><Link href="/products/ETO-Sterilizer" onClick={() => setOpen(false)}>E.T.O. Sterilizer</Link></li>
-            </ul>
-          </li>
-
-          <li className="sidebar-cta-wrap">
-            <Link
-              href="/contact"
-              className="sidebar-cta-btn"
-              onClick={() => setOpen(false)}
-            >
-              Contact Us
+            <Link href="/contact" className="quote-btn">
+              Get A Free Quote
+              <span className="plus">
+                <FaPlus />
+              </span>
             </Link>
-          </li>
-        </ul>
-      </aside>
+          </div>
+        </nav>
+      </div>
     </>
   );
 }

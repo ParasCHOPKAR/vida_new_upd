@@ -68,6 +68,7 @@ export default function Loader({ onFinish }) {
 
   return (
     <div className="loader-wrapper" ref={wrapperRef}>
+      
       <img src="/images/logo_01.jpg" alt="Logo" className="loader-logo" />
 
       <div className="loader-stage">
@@ -164,8 +165,10 @@ export default function Loader({ onFinish }) {
 
         </svg>
       </div>
+      
 
       <div className="loader-percent">{percent}%</div>
+      
     </div>
   );
 }
