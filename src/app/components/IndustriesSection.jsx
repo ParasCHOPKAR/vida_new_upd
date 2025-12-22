@@ -83,14 +83,14 @@ export default function ProductsStackSection() {
         {/* ================= RIGHT STACK ================= */}
         <div className="products-right">
           {[
-            { no: "01", title: "CSSD Equipments", img: "/images/cssd-equipment.jpg" },
-            { no: "02", title: "CSSD SS Furniture", img: "/images/cssd-ss-furniture.jpg" },
-            { no: "03", title: "Automatic Bed Pan Washer Disinfector", img: "/images/auto-bedpan.jpg" },
-            { no: "04", title: "Manual Bed Pan Washer Disinfector", img: "/images/manual-bedpan.jpg" },
-            { no: "05", title: "Hospital SS Furniture", img: "/images/hospital-ss-furniture.jpg" },
-            { no: "06", title: "Horizontal Autoclave", img: "/images/horizontal-autoclave.jpg" },
-            { no: "07", title: "E.T.O. Sterilizer", img: "/images/eto-sterilizer.jpg" },
-            { no: "08", title: "CSSD Project", img: "/images/cssd-project.jpg" },
+            { no: "01", title: "CSSD Equipments", img: "/pro_pic/about_07.jpg" },
+            { no: "02", title: "CSSD SS Furniture", img: "/pro_pic/about_02.jpg" },
+            { no: "03", title: "Automatic Bed Pan Washer Disinfector", img: "/pro_pic/about_03.jpg" },
+            { no: "04", title: "Manual Bed Pan Washer Disinfector", img: "/pro_pic/about_07.jpg" },
+            { no: "05", title: "Hospital SS Furniture", img: "/pro_pic/about_02.jpg" },
+            { no: "06", title: "Horizontal Autoclave", img: "/pro_pic/about_06.jpg" },
+            { no: "07", title: "E.T.O. Sterilizer", img: "/pro_pic/about_07.jpg" },
+            { no: "08", title: "CSSD Project", img: "/pro_pic/about_07.jpg" },
           ].map((item, i) => (
             <div
               key={i}
