@@ -7,8 +7,14 @@ export default function SolutionsSection() {
 
         {/* IMAGE SIDE */}
         <div className="imageCol">
-          <img src="/images/hero_01.jpg" alt="Healthcare Professionals" />
-          <span className="curve" />
+          <img
+            src="/images/hero_01.jpg"
+            alt="Healthcare Professionals"
+          />
+
+          {/* IMAGE CUT SHAPES */}
+          <span className="curveTop" />
+          <span className="curveBottom" />
         </div>
 
         {/* CONTENT SIDE */}
@@ -44,6 +50,7 @@ export default function SolutionsSection() {
           display: grid;
           grid-template-columns: 48% 52%;
           min-height: 92vh;
+          width: 100%;
         }
 
         /* ================= IMAGE ================= */
@@ -58,14 +65,26 @@ export default function SolutionsSection() {
           object-fit: cover;
         }
 
-        /* PERFECT CIRCLE MASK */
-        .curve {
+        /* TOP DIAGONAL CUT */
+        .curveTop {
           position: absolute;
-          top: 50%;
-          right: -35%;
-          transform: translateY(-50%);
-          width: 120%;
-          height: 120%;
+          top: -12%;
+          right: -42%;
+          width: 145%;
+          height: 55%;
+          background: #efe9e6;
+          transform: rotate(-12deg);
+          transform-origin: top right;
+          pointer-events: none;
+        }
+
+        /* BOTTOM SOFT CURVE */
+        .curveBottom {
+          position: absolute;
+          bottom: -38%;
+          right: -48%;
+          width: 145%;
+          height: 145%;
           background: #efe9e6;
           border-radius: 50%;
           pointer-events: none;
@@ -117,12 +136,19 @@ export default function SolutionsSection() {
             grid-template-columns: 1fr;
           }
 
-          .curve {
+          .curveTop,
+          .curveBottom {
             display: none;
           }
 
           .contentCol {
             padding: 80px 40px;
+          }
+        }
+
+        @media (max-width: 600px) {
+          .contentCol li {
+            font-size: 16px;
           }
         }
       `}</style>
