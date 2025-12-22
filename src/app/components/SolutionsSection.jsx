@@ -7,14 +7,8 @@ export default function SolutionsSection() {
 
         {/* IMAGE SIDE */}
         <div className="imageCol">
-          <img
-            src="/images/hero_01.jpg"
-            alt="Healthcare Professionals"
-          />
-
-          {/* IMAGE CUT SHAPES */}
-          <span className="curveTop" />
-          <span className="curveBottom" />
+          <img src="/images/hero_01.jpg" alt="Healthcare Professionals" />
+          <span className="imageCut" />
         </div>
 
         {/* CONTENT SIDE */}
@@ -65,26 +59,13 @@ export default function SolutionsSection() {
           object-fit: cover;
         }
 
-        /* TOP DIAGONAL CUT */
-        .curveTop {
+        /* SINGLE SOFT ARC (THIS IS THE KEY) */
+        .imageCut {
           position: absolute;
-          top: -12%;
-          right: -42%;
-          width: 145%;
-          height: 55%;
-          background: #efe9e6;
-          transform: rotate(-12deg);
-          transform-origin: top right;
-          pointer-events: none;
-        }
-
-        /* BOTTOM SOFT CURVE */
-        .curveBottom {
-          position: absolute;
-          bottom: -38%;
-          right: -48%;
-          width: 145%;
-          height: 145%;
+          top: -20%;
+          right: -45%;
+          width: 140%;
+          height: 140%;
           background: #efe9e6;
           border-radius: 50%;
           pointer-events: none;
@@ -136,8 +117,7 @@ export default function SolutionsSection() {
             grid-template-columns: 1fr;
           }
 
-          .curveTop,
-          .curveBottom {
+          .imageCut {
             display: none;
           }
 
