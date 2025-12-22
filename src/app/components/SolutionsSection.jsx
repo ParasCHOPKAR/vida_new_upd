@@ -8,7 +8,9 @@ export default function SolutionsSection() {
         {/* IMAGE SIDE */}
         <div className="imageCol">
           <img src="/images/hero_01.jpg" alt="Healthcare Professionals" />
-          <span className="imageCut" />
+
+          {/* CURVED DIAGONAL CUT */}
+          <div className="curveMask" />
         </div>
 
         {/* CONTENT SIDE */}
@@ -59,15 +61,19 @@ export default function SolutionsSection() {
           object-fit: cover;
         }
 
-        /* SINGLE SOFT ARC (THIS IS THE KEY) */
-        .imageCut {
+        /* ================= CURVED DIAGONAL CUT ================= */
+        .curveMask {
           position: absolute;
-          top: -20%;
-          right: -45%;
-          width: 140%;
-          height: 140%;
+          top: -10%;
+          right: -35%;
+          width: 120%;
+          height: 120%;
           background: #efe9e6;
-          border-radius: 50%;
+
+          /* THIS creates the exact soft diagonal curve */
+          border-radius: 0 0 0 100%;
+          transform: rotate(-12deg);
+          transform-origin: center;
           pointer-events: none;
         }
 
@@ -117,7 +123,7 @@ export default function SolutionsSection() {
             grid-template-columns: 1fr;
           }
 
-          .imageCut {
+          .curveMask {
             display: none;
           }
 
@@ -131,13 +137,6 @@ export default function SolutionsSection() {
             font-size: 16px;
           }
         }
-
-
-
-
-
-
-        // ashxbasbaskcbascbsacjsabckaj saj
       `}</style>
     </section>
   );
