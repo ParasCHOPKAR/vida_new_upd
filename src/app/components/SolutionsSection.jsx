@@ -131,6 +131,13 @@ export default function SolutionsSection() {
             font-size: 16px;
           }
         }
+
+
+
+
+
+
+        // ashxbasbaskcbascbsacjsabckaj saj
       `}</style>
     </section>
   );
