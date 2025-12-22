@@ -9,8 +9,8 @@ export default function SolutionsSection() {
         <div className="imageCol">
           <img src="/images/hero_01.jpg" alt="Healthcare Professionals" />
 
-          {/* CURVED DIAGONAL CUT */}
-          <div className="curveMask" />
+          {/* HALF CIRCLE CUT */}
+          <span className="halfCircle" />
         </div>
 
         {/* CONTENT SIDE */}
@@ -46,7 +46,6 @@ export default function SolutionsSection() {
           display: grid;
           grid-template-columns: 48% 52%;
           min-height: 92vh;
-          width: 100%;
         }
 
         /* ================= IMAGE ================= */
@@ -61,19 +60,16 @@ export default function SolutionsSection() {
           object-fit: cover;
         }
 
-        /* ================= CURVED DIAGONAL CUT ================= */
-        .curveMask {
+        /* ================= HALF CIRCLE CUT ================= */
+        .halfCircle {
           position: absolute;
-          top: -10%;
-          right: -35%;
-          width: 120%;
+          top: 50%;
+          right: -45%;
+          width: 90%;
           height: 120%;
           background: #efe9e6;
-
-          /* THIS creates the exact soft diagonal curve */
-          border-radius: 0 0 0 100%;
-          transform: rotate(-12deg);
-          transform-origin: center;
+          border-radius: 50%;
+          transform: translateY(-50%);
           pointer-events: none;
         }
 
@@ -85,10 +81,10 @@ export default function SolutionsSection() {
         }
 
         .contentCol ul {
-          list-style: none;
-          padding: 0;
-          margin: 0;
           width: 100%;
+          list-style: none;
+          margin: 0;
+          padding: 0;
         }
 
         .contentCol li {
@@ -98,7 +94,6 @@ export default function SolutionsSection() {
           padding: 22px 0;
           border-bottom: 1px solid #bdb5ae;
           font-size: 18px;
-          font-weight: 500;
           color: #1f2937;
           cursor: pointer;
           transition: color 0.25s ease;
@@ -123,18 +118,12 @@ export default function SolutionsSection() {
             grid-template-columns: 1fr;
           }
 
-          .curveMask {
+          .halfCircle {
             display: none;
           }
 
           .contentCol {
             padding: 80px 40px;
-          }
-        }
-
-        @media (max-width: 600px) {
-          .contentCol li {
-            font-size: 16px;
           }
         }
       `}</style>
