@@ -55,22 +55,19 @@ export default function FAQSection() {
                 return (
                   <li key={i} className={`faqItem ${isOpen ? "open" : ""}`}>
                     
-                    {/* QUESTION */}
-                    <div
-                      className="question"
-                      onClick={() => toggleFAQ(i)}
-                    >
-                      <span>{item.q}</span>
+                    {/* QUESTION ROW */}
+                    <div className="question">
+                      <span className="questionText">{item.q}</span>
 
-                      <span
-                        className="icon"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          toggleFAQ(i);
-                        }}
+                      {/* ONLY ICON IS CLICKABLE */}
+                      <button
+                        type="button"
+                        className="iconBtn"
+                        onClick={() => toggleFAQ(i)}
+                        aria-expanded={isOpen}
                       >
                         {isOpen ? "−" : "+"}
-                      </span>
+                      </button>
                     </div>
 
                     {/* ANSWER */}
@@ -119,6 +116,7 @@ export default function FAQSection() {
           background: #efe9e6;
           border-radius: 50%;
           transform: translateY(-50%);
+          pointer-events: none;
         }
 
         .contentCol {
@@ -159,20 +157,34 @@ export default function FAQSection() {
           display: flex;
           justify-content: space-between;
           align-items: center;
+          gap: 20px;
+        }
+
+        .questionText {
           font-size: 18px;
           font-weight: 600;
           color: #1f2937;
+        }
+
+        /* ✅ ICON BUTTON (FIX) */
+        .iconBtn {
+          width: 36px;
+          height: 36px;
+          border-radius: 50%;
+          border: 1px solid #1f2937;
+          background: transparent;
+          font-size: 22px;
+          line-height: 1;
           cursor: pointer;
+          transition: all 0.25s ease;
         }
 
-        .icon {
-          font-size: 26px;
-          font-weight: 300;
-          user-select: none;
-          transition: transform 0.3s ease;
+        .iconBtn:hover {
+          background: #1f2937;
+          color: #ffffff;
         }
 
-        /* ✅ ANSWER VISIBILITY FIX */
+        /* ANSWER */
         .answer {
           max-height: 0;
           overflow: hidden;
@@ -190,10 +202,6 @@ export default function FAQSection() {
           font-size: 16px;
           line-height: 1.7;
           color: #374151;
-        }
-
-        .faqItem.open .icon {
-          transform: rotate(180deg);
         }
 
         @media (max-width: 1100px) {
