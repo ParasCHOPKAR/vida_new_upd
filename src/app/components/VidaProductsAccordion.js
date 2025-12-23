@@ -67,27 +67,27 @@ export default function WhyChooseUsList() {
     {
       title: "End-to-End Healthcare Solutions",
       tag: "Hospital Infrastructure",
-      image: "/pro_pic/bg_remove_04.png",
+      image: "/health_solution.png",
     },
     {
-      title: "In-House Manufacturing Excellence",
+      title: "In-Hospital Manufacturing Excellence",
       tag: "Manufacturing",
-      image: "/pro_pic/bg_remove_05.png",
+      image: "/images/manufacture_in hospital.png",
     },
     {
       title: "Strong Research & Development",
       tag: "Innovation",
-      image: "/pro_pic/bg_remove_06.png",
+      image: "/images/r_and _d.png",
     },
     {
       title: "Trusted by Hospitals Nationwide",
       tag: "Healthcare Network",
-      image: "/pro_pic/bg_remove_07.png",
+      image: "/images/health_network.png",
     },
     {
       title: "After-Sales Support & AMC Services",
       tag: "Service & Support",
-      image: "/pro_pic/bg_remove_08.png",
+      image: "public/images/salse.png",
     },
   ];
 
