@@ -1,40 +1,78 @@
 "use client";
 
-export default function SolutionsSection() {
+import { useState } from "react";
+
+export default function FAQSection() {
+  const [activeIndex, setActiveIndex] = useState(null);
+
+  const faqs = [
+    {
+      q: "What is a CSSD and why is it important?",
+      a: "CSSD (Central Sterile Services Department) ensures proper cleaning, disinfection, sterilization, and storage of medical instruments, reducing infection risks and improving patient safety.",
+    },
+    {
+      q: "Does VIDA provide turnkey CSSD solutions?",
+      a: "Yes, VIDA offers end-to-end CSSD solutions including planning, workflow design, equipment manufacturing, installation, validation, and training.",
+    },
+    {
+      q: "Are VIDA sterilizers compliant with international standards?",
+      a: "All VIDA sterilizers are manufactured using SS 304 / SS 316, PLC automation, and comply with hospital safety and sterilization standards.",
+    },
+    {
+      q: "Do you offer AMC and after-sales support?",
+      a: "Yes, VIDA provides comprehensive AMC / CMC services, preventive maintenance, calibration support, and emergency breakdown services.",
+    },
+    {
+      q: "Can equipment be customized as per hospital layout?",
+      a: "Absolutely. VIDA specializes in customized hospital and CSSD equipment tailored to site conditions and workflow requirements.",
+    },
+  ];
+
   return (
     <section className="solutions">
       <div className="layout">
 
-        {/* IMAGE SIDE */}
+        {/* ================= IMAGE SIDE ================= */}
         <div className="imageCol">
           <img src="/images/hero_01.jpg" alt="Healthcare Professionals" />
-
-          {/* HALF CIRCLE CUT */}
           <span className="halfCircle" />
         </div>
 
-        {/* CONTENT SIDE */}
+        {/* ================= FAQ CONTENT ================= */}
         <div className="contentCol">
-          <ul>
-            {[
-              "Intensive Care",
-              "Cardiovascular Procedures",
-              "Operating Room",
-              "Sterile Reprocessing",
-              "Digital Health",
-              "Pharmaceutical Production",
-              "Research Laboratories",
-            ].map((item, i) => (
-              <li key={i}>
-                <span>{item}</span>
-                <span className="arrow">→</span>
-              </li>
-            ))}
-          </ul>
+          <div className="faqWrap">
+            <span className="smallTitle">FAQs</span>
+            <h2>Frequently Asked Questions</h2>
+
+            <ul>
+              {faqs.map((item, i) => {
+                const isOpen = activeIndex === i;
+                return (
+                  <li
+                    key={i}
+                    className={`faqItem ${isOpen ? "open" : ""}`}
+                    onClick={() =>
+                      setActiveIndex(isOpen ? null : i)
+                    }
+                  >
+                    <div className="question">
+                      <span>{item.q}</span>
+                      <span className="icon">{isOpen ? "−" : "+"}</span>
+                    </div>
+
+                    <div className="answer">
+                      <p>{item.a}</p>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
         </div>
 
       </div>
 
+      {/* ================= STYLES ================= */}
       <style jsx>{`
         /* ================= SECTION ================= */
         .solutions {
@@ -60,7 +98,6 @@ export default function SolutionsSection() {
           object-fit: cover;
         }
 
-        /* ================= HALF CIRCLE CUT ================= */
         .halfCircle {
           position: absolute;
           top: 50%;
@@ -70,7 +107,6 @@ export default function SolutionsSection() {
           background: #efe9e6;
           border-radius: 50%;
           transform: translateY(-50%);
-          pointer-events: none;
         }
 
         /* ================= CONTENT ================= */
@@ -80,36 +116,73 @@ export default function SolutionsSection() {
           padding: 0 160px 0 90px;
         }
 
-        .contentCol ul {
+        .faqWrap {
           width: 100%;
-          list-style: none;
-          margin: 0;
-          padding: 0;
         }
 
-        .contentCol li {
+        .smallTitle {
+          font-size: 13px;
+          letter-spacing: 2px;
+          text-transform: uppercase;
+          color: #6b7280;
+        }
+
+        .faqWrap h2 {
+          font-size: 42px;
+          margin: 14px 0 40px;
+          color: #111827;
+        }
+
+        /* ================= FAQ LIST ================= */
+        ul {
+          list-style: none;
+          padding: 0;
+          margin: 0;
+        }
+
+        .faqItem {
+          border-bottom: 1px solid #bdb5ae;
+          padding: 22px 0;
+          cursor: pointer;
+        }
+
+        .question {
           display: flex;
           justify-content: space-between;
           align-items: center;
-          padding: 22px 0;
-          border-bottom: 1px solid #bdb5ae;
           font-size: 18px;
+          font-weight: 600;
           color: #1f2937;
-          cursor: pointer;
-          transition: color 0.25s ease;
         }
 
-        .contentCol li:hover {
-          color: #0f3a5f;
+        .icon {
+          font-size: 26px;
+          font-weight: 300;
+          transition: transform 0.3s ease;
         }
 
-        .arrow {
-          font-size: 22px;
-          transition: transform 0.25s ease;
+        /* ================= ANSWER ================= */
+        .answer {
+          max-height: 0;
+          overflow: hidden;
+          transition: max-height 0.45s ease, opacity 0.3s ease;
+          opacity: 0;
         }
 
-        .contentCol li:hover .arrow {
-          transform: translateX(6px);
+        .answer p {
+          margin-top: 14px;
+          font-size: 16px;
+          line-height: 1.7;
+          color: #374151;
+        }
+
+        .faqItem.open .answer {
+          max-height: 180px;
+          opacity: 1;
+        }
+
+        .faqItem.open .icon {
+          transform: rotate(180deg);
         }
 
         /* ================= RESPONSIVE ================= */
@@ -124,6 +197,10 @@ export default function SolutionsSection() {
 
           .contentCol {
             padding: 80px 40px;
+          }
+
+          .faqWrap h2 {
+            font-size: 32px;
           }
         }
       `}</style>
