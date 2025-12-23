@@ -55,18 +55,17 @@ export default function FAQSection() {
                 return (
                   <li key={i} className={`faqItem ${isOpen ? "open" : ""}`}>
                     
-                    {/* QUESTION ROW */}
+                    {/* QUESTION */}
                     <div
                       className="question"
                       onClick={() => toggleFAQ(i)}
                     >
                       <span>{item.q}</span>
 
-                      {/* + / - ICON */}
                       <span
                         className="icon"
                         onClick={(e) => {
-                          e.stopPropagation(); // 🔥 IMPORTANT
+                          e.stopPropagation();
                           toggleFAQ(i);
                         }}
                       >
@@ -85,7 +84,6 @@ export default function FAQSection() {
             </ul>
           </div>
         </div>
-
       </div>
 
       {/* STYLES */}
@@ -170,16 +168,21 @@ export default function FAQSection() {
         .icon {
           font-size: 26px;
           font-weight: 300;
-          cursor: pointer;
           user-select: none;
           transition: transform 0.3s ease;
         }
 
+        /* ✅ ANSWER VISIBILITY FIX */
         .answer {
           max-height: 0;
           overflow: hidden;
-          transition: max-height 0.45s ease, opacity 0.3s ease;
           opacity: 0;
+          transition: max-height 0.45s ease, opacity 0.3s ease;
+        }
+
+        .faqItem.open .answer {
+          max-height: 500px;
+          opacity: 1;
         }
 
         .answer p {
@@ -187,11 +190,6 @@ export default function FAQSection() {
           font-size: 16px;
           line-height: 1.7;
           color: #374151;
-        }
-
-        .faqItem.open .answer {
-          max-height: 180px;
-          opacity: 1;
         }
 
         .faqItem.open .icon {
