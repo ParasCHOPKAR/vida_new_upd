@@ -28,17 +28,21 @@ export default function FAQSection() {
     },
   ];
 
+  const toggleFAQ = (index) => {
+    setActiveIndex(activeIndex === index ? null : index);
+  };
+
   return (
     <section className="solutions">
       <div className="layout">
 
-        {/* ================= IMAGE SIDE ================= */}
+        {/* IMAGE SIDE */}
         <div className="imageCol">
           <img src="/images/hero_01.jpg" alt="Healthcare Professionals" />
           <span className="halfCircle" />
         </div>
 
-        {/* ================= FAQ CONTENT ================= */}
+        {/* FAQ CONTENT */}
         <div className="contentCol">
           <div className="faqWrap">
             <span className="smallTitle">FAQs</span>
@@ -47,22 +51,34 @@ export default function FAQSection() {
             <ul>
               {faqs.map((item, i) => {
                 const isOpen = activeIndex === i;
+
                 return (
-                  <li
-                    key={i}
-                    className={`faqItem ${isOpen ? "open" : ""}`}
-                    onClick={() =>
-                      setActiveIndex(isOpen ? null : i)
-                    }
-                  >
-                    <div className="question">
+                  <li key={i} className={`faqItem ${isOpen ? "open" : ""}`}>
+                    
+                    {/* QUESTION ROW */}
+                    <div
+                      className="question"
+                      onClick={() => toggleFAQ(i)}
+                    >
                       <span>{item.q}</span>
-                      <span className="icon">{isOpen ? "−" : "+"}</span>
+
+                      {/* + / - ICON */}
+                      <span
+                        className="icon"
+                        onClick={(e) => {
+                          e.stopPropagation(); // 🔥 IMPORTANT
+                          toggleFAQ(i);
+                        }}
+                      >
+                        {isOpen ? "−" : "+"}
+                      </span>
                     </div>
 
+                    {/* ANSWER */}
                     <div className="answer">
                       <p>{item.a}</p>
                     </div>
+
                   </li>
                 );
               })}
@@ -72,9 +88,8 @@ export default function FAQSection() {
 
       </div>
 
-      {/* ================= STYLES ================= */}
+      {/* STYLES */}
       <style jsx>{`
-        /* ================= SECTION ================= */
         .solutions {
           background: #efe9e6;
           overflow: hidden;
@@ -86,7 +101,6 @@ export default function FAQSection() {
           min-height: 92vh;
         }
 
-        /* ================= IMAGE ================= */
         .imageCol {
           position: relative;
           overflow: hidden;
@@ -109,7 +123,6 @@ export default function FAQSection() {
           transform: translateY(-50%);
         }
 
-        /* ================= CONTENT ================= */
         .contentCol {
           display: flex;
           align-items: center;
@@ -133,7 +146,6 @@ export default function FAQSection() {
           color: #111827;
         }
 
-        /* ================= FAQ LIST ================= */
         ul {
           list-style: none;
           padding: 0;
@@ -143,7 +155,6 @@ export default function FAQSection() {
         .faqItem {
           border-bottom: 1px solid #bdb5ae;
           padding: 22px 0;
-          cursor: pointer;
         }
 
         .question {
@@ -153,15 +164,17 @@ export default function FAQSection() {
           font-size: 18px;
           font-weight: 600;
           color: #1f2937;
+          cursor: pointer;
         }
 
         .icon {
           font-size: 26px;
           font-weight: 300;
+          cursor: pointer;
+          user-select: none;
           transition: transform 0.3s ease;
         }
 
-        /* ================= ANSWER ================= */
         .answer {
           max-height: 0;
           overflow: hidden;
@@ -185,7 +198,6 @@ export default function FAQSection() {
           transform: rotate(180deg);
         }
 
-        /* ================= RESPONSIVE ================= */
         @media (max-width: 1100px) {
           .layout {
             grid-template-columns: 1fr;
