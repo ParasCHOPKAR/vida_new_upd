@@ -10,24 +10,44 @@ export default function ContactPage() {
       {/* HERO SECTION */}
 {/* HERO SECTION */}
 <section className="contact-hero">
+  {/* Decorative background elements */}
+  <span className="hero-shape shape-1" />
+  <span className="hero-shape shape-2" />
 
   <div className="contact-wrapper">
 
-    {/* LEFT SIDE CONTENT */}
+    {/* LEFT CONTENT */}
     <div className="hero-left">
-      <h1>Get in Touch With Us</h1>
-      <p>Delivering trusted medical & hospital equipment across India with excellence.</p>
-      <a href="#contact" className="hero-btn">Contact Now</a>
+      <span className="hero-eyebrow">CONTACT US</span>
+
+      <h1>
+        Get in Touch <br />
+        <span>With VIDA</span>
+      </h1>
+
+      <p>
+        Delivering trusted medical, CSSD & hospital equipment across India
+        with engineering excellence, reliability, and long-term support.
+      </p>
+
+      <div className="hero-actions">
+        <a href="/contact" className="hero-btn primary">Contact Us</a>
+        <a href="tel:+919876543210" className="hero-btn outline">Call Now</a>
+      </div>
     </div>
 
-    {/* RIGHT SIDE IMAGE */}
+    {/* RIGHT IMAGE */}
     <div className="hero-right">
-      <img src="/icons/remove_01.png" alt="Contact Vida" className="hero-img" />
+      <img
+        src="/images/tab_04.png"
+        alt="VIDA Support Team"
+        className="hero-img"
+      />
     </div>
 
   </div>
-
 </section>
+
 
 
 

@@ -10,17 +10,18 @@ export default function WhyChooseUsList() {
   const sectionRef = useRef(null);
   const headingRef = useRef(null);
   const itemRefs = useRef([]);
+  const hoverImgRef = useRef(null);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
 
-    /* ===== SECTION FADE IN ===== */
+    /* ===== SECTION FADE ===== */
     gsap.fromTo(
       sectionRef.current,
       { opacity: 0 },
       {
         opacity: 1,
-        duration: 0.8,
+        duration: 1,
         ease: "power2.out",
         scrollTrigger: {
           trigger: sectionRef.current,
@@ -29,14 +30,14 @@ export default function WhyChooseUsList() {
       }
     );
 
-    /* ===== HEADING ANIMATION ===== */
+    /* ===== HEADING ===== */
     gsap.fromTo(
       headingRef.current,
-      { y: 40, opacity: 0 },
+      { y: 50, opacity: 0 },
       {
         y: 0,
         opacity: 1,
-        duration: 0.9,
+        duration: 1,
         ease: "power3.out",
         scrollTrigger: {
           trigger: headingRef.current,
@@ -45,23 +46,42 @@ export default function WhyChooseUsList() {
       }
     );
 
-    /* ===== LIST ITEMS STAGGER ===== */
+    /* ===== LIST ITEMS ===== */
     gsap.fromTo(
       itemRefs.current,
-      { y: 30, opacity: 0 },
+      { y: 40, opacity: 0 },
       {
         y: 0,
         opacity: 1,
-        duration: 0.8,
+        duration: 0.9,
         ease: "power3.out",
-        stagger: 0.12,
+        stagger: 0.15,
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: "top 75%",
+          start: "top 70%",
         },
       }
     );
   }, []);
+
+  /* ===== HOVER IMAGE ANIMATION ===== */
+  useEffect(() => {
+    if (!hoverImgRef.current) return;
+
+    if (hoverItem) {
+      gsap.fromTo(
+        hoverImgRef.current,
+        { opacity: 0, scale: 0.9, x: 30 },
+        {
+          opacity: 1,
+          scale: 1,
+          x: 0,
+          duration: 0.4,
+          ease: "power3.out",
+        }
+      );
+    }
+  }, [hoverItem]);
 
   const items = [
     {
@@ -87,7 +107,7 @@ export default function WhyChooseUsList() {
     {
       title: "After-Sales Support & AMC Services",
       tag: "Service & Support",
-      image: "public/images/salse.png",
+      image: "/images/tab_05.png",
     },
   ];
 
@@ -102,26 +122,12 @@ export default function WhyChooseUsList() {
         overflow: "hidden",
       }}
     >
-      {/* ================= WRAPPER ================= */}
-      <div
-        style={{
-          maxWidth: "1500px",
-          margin: "0 auto",
-          padding: "0 6%",
-        }}
-      >
-        {/* ================= HEADING ================= */}
+      <div style={{ maxWidth: "1500px", margin: "0 auto", padding: "0 6%" }}>
+        {/* HEADING */}
         <div ref={headingRef} style={{ marginBottom: "70px" }}>
-          <h2
-            style={{
-              fontSize: "44px",
-              fontWeight: 800,
-              color: "#111827",
-            }}
-          >
+          <h2 style={{ fontSize: "44px", fontWeight: 800, color: "#111827" }}>
             Why Choose <span style={{ color: "#0071ad" }}>VIDA</span>
           </h2>
-
           <p
             style={{
               marginTop: "12px",
@@ -131,12 +137,12 @@ export default function WhyChooseUsList() {
               lineHeight: 1.6,
             }}
           >
-            Precision-engineered healthcare solutions trusted by hospitals
-            for quality, innovation, and long-term performance.
+            Precision-engineered healthcare solutions trusted by hospitals for
+            quality, innovation, and long-term performance.
           </p>
         </div>
 
-        {/* ================= LIST ================= */}
+        {/* LIST */}
         {items.map((item, i) => (
           <div
             key={i}
@@ -150,14 +156,13 @@ export default function WhyChooseUsList() {
               padding: "44px 0",
               borderTop: "1px solid #e5e7eb",
               cursor: "pointer",
-              transition: "background 0.25s ease",
+              transition: "background 0.3s ease",
               background:
                 hoverItem?.title === item.title
-                  ? "rgba(0,113,173,0.03)"
+                  ? "rgba(0,113,173,0.04)"
                   : "transparent",
             }}
           >
-            {/* LEFT TITLE */}
             <h3
               style={{
                 fontSize: "32px",
@@ -171,7 +176,6 @@ export default function WhyChooseUsList() {
               {item.title}
             </h3>
 
-            {/* RIGHT META */}
             <div style={{ textAlign: "right" }}>
               <p
                 style={{
@@ -184,13 +188,7 @@ export default function WhyChooseUsList() {
               >
                 VIDA
               </p>
-              <p
-                style={{
-                  marginTop: "2px",
-                  fontSize: "13px",
-                  color: "#6b7280",
-                }}
-              >
+              <p style={{ marginTop: "2px", fontSize: "13px", color: "#6b7280" }}>
                 {item.tag}
               </p>
             </div>
@@ -200,7 +198,7 @@ export default function WhyChooseUsList() {
         <div style={{ borderTop: "1px solid #e5e7eb" }} />
       </div>
 
-      {/* ================= CENTER-RIGHT HOVER IMAGE ================= */}
+      {/* HOVER IMAGE */}
       {hoverItem && (
         <div
           style={{
@@ -215,6 +213,7 @@ export default function WhyChooseUsList() {
           }}
         >
           <div
+            ref={hoverImgRef}
             style={{
               width: "320px",
               height: "320px",
@@ -223,44 +222,16 @@ export default function WhyChooseUsList() {
               boxShadow:
                 "0 30px 80px rgba(0,0,0,0.16), 0 0 0 1px rgba(0,113,173,0.08)",
               overflow: "hidden",
-              animation: "fadeScale 0.3s ease",
             }}
           >
             <img
               src={hoverItem.image}
               alt=""
-              style={{
-                width: "100%",
-                height: "100%",
-                objectFit: "contain",
-              }}
+              style={{ width: "100%", height: "100%", objectFit: "contain" }}
             />
           </div>
         </div>
       )}
-
-      {/* ================= ANIMATION ================= */}
-      <style>{`
-        @keyframes fadeScale {
-          from {
-            opacity: 0;
-            transform: translateX(20px) scale(0.94);
-          }
-          to {
-            opacity: 1;
-            transform: translateX(0) scale(1);
-          }
-        }
-
-        @media (max-width: 900px) {
-          h3 {
-            font-size: 24px !important;
-          }
-          section {
-            padding: 90px 0;
-          }
-        }
-      `}</style>
     </section>
   );
 }

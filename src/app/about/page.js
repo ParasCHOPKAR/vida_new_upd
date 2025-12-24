@@ -11,11 +11,16 @@ export default function AboutPage() {
   <div className="hero-overlay"></div>
 
   <div className="hero-inner">
-    <h1>About Vida Life sciences</h1>
+    <h1>About VIDA Life Sciences</h1>
     <p>Delivering Excellence in Medical Innovation & Healthcare Advancement.</p>
-    <button className="cta-btn">Contact Us</button>
+
+    <a href="/contact" className="cta-btn">
+      Contact Us
+    </a>
   </div>
 </section>
+
+
 
 
 
@@ -48,19 +53,19 @@ export default function AboutPage() {
     <div className="history-right">
 
       <div className="history-card large">
-        <img src="/pro_pic/about_01.jpg" alt="History large" />
+        <img src="/pro_pic/bg_remove_01.png" alt="History large" />
       </div>
 
       <div className="history-card small">
-        <img src="/pro_pic/hero_01.jpg" alt="History small 1" />
+        <img src="/pro_pic/bg_remove_02.png" alt="History small 1" />
       </div>
 
       <div className="history-card small">
-        <img src="/pro_pic/about_04.jpg" alt="History small 2" />
+        <img src="/pro_pic/bg_remove_03.png" alt="History small 2" />
       </div>
 
       <div className="history-card small">
-        <img src="/pro_pic/hero_02.jpg" alt="History small 3" />
+        <img src="/pro_pic/bg_remove_05.png" alt="History small 3" />
       </div>
 
     </div>

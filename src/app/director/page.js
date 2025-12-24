@@ -1,195 +1,201 @@
-import { FaLinkedinIn, FaEnvelope } from "react-icons/fa";
+"use client";
 
-export default function DirectorPage() {
+import { useEffect, useRef } from "react";
+import Link from "next/link";
+import gsap from "gsap";
+import ScrollTrigger from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
+
+export default function DirectorHighlight() {
+  const sectionRef = useRef(null);
+
+  useEffect(() => {
+    const rows = sectionRef.current.querySelectorAll(".director-row");
+
+    rows.forEach((row) => {
+      const image = row.querySelector(".director-photo");
+      const text = row.querySelector(".director-text");
+      const isReverse = row.classList.contains("reverse");
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: row,
+          start: "top 85%",
+          end: "top 40%",
+          scrub: true,
+          invalidateOnRefresh: true,
+          onEnter: () => tl.restart(),
+          onLeaveBack: () => tl.restart(),
+        },
+      });
+
+      tl.fromTo(
+        image,
+        { opacity: 0, x: isReverse ? 80 : -80 },
+        { opacity: 1, x: 0, ease: "power3.out" }
+      ).fromTo(
+        text,
+        { opacity: 0, x: isReverse ? -80 : 80 },
+        { opacity: 1, x: 0, ease: "power3.out" },
+        0.15
+      );
+    });
+
+    ScrollTrigger.refresh();
+  }, []);
+
+  const directors = [
+    {
+      name: "Dr. Onkar A. Yadav",
+      role: "Managing Director & CEO, VIDA Life Sciences",
+      image: "/images/director_01_bg_remove.png",
+      quote:
+        "When lives are at stake, patients and providers want confidence and comfort in a company they trust. I am proud of the VIDA Life Sciences team and all that they’ve accomplished to get us here today.",
+      link: "/detal_director",
+    },
+    {
+      name: "Mr. Dhananjay Sawant",
+      role: "Director – CSSD Design & Marketing",
+      image: "/images/director_02_bg_remove.png",
+      quote:
+        "Healthcare infrastructure is not just about equipment — it’s about designing systems that protect patients, empower staff, and deliver consistent quality across every procedure.",
+    },
+    {
+      name: "Mr. Sanjay Khandagale",
+      role: "Director – Manufacturing & Production",
+      image: "/images/director_03_bg_remove.png",
+      quote:
+        "Precision manufacturing and uncompromised quality standards are the backbone of safe healthcare environments. Our focus is reliability, durability, and global compliance.",
+    },
+  ];
+
   return (
-    <section
-      style={{
-        padding: "120px 8%",
-        background: "#ffffff",
-        color: "#1f2937",
-        fontFamily: "Inter, sans-serif",
-      }}
-    >
-      {/* ================= HEADING ================= */}
-      <div
-        style={{
-          textAlign: "center",
-          maxWidth: "760px",
-          margin: "0 auto 90px",
-        }}
-      >
-        <h1 style={{ fontSize: "46px", fontWeight: 700 }}>
-          Our Directors
-        </h1>
-        <p style={{ marginTop: "14px", fontSize: "18px", color: "#6b7280" }}>
-          Vida Lifesciences is guided by a distinguished Board of Directors,
-          bringing decades of leadership experience in healthcare, infection
-          prevention, manufacturing excellence, and CSSD solutions.
-        </p>
-      </div>
-
-      {/* ================= DIRECTORS ================= */}
-      {[
-        {
-          name: "Dr. Onkar A. Yadav",
-          role: "Director | Infection Prevention & Healthcare Quality",
-          image: "/images/director_01.jpg",
-          bio: `
-Dr. Onkar A. Yadav is a highly accomplished healthcare professional with over
-18 years of experience in Infection Prevention and Control (IPC). He holds a
-Bachelor’s degree in Pharmacy, a Post-Graduate degree in Pharmacology from the
-University of Hertfordshire (UK), a PG in Medico-Legal Studies from Symbiosis,
-and a Doctorate from Kennedy University (USA).
-          `,
-          points: [
-            "18+ years leadership in Infection Prevention & Control (IPC)",
-            "Expert in CSSD operations, patient safety & antimicrobial stewardship",
-            "Strong background in healthcare governance & regulatory compliance",
-          ],
-        },
-        {
-          name: "Mr. Dhananjay Sawant",
-          role: "Director | CSSD Design & Marketing",
-          image: "/images/director_02.jpg",
-          bio: `
-Mr. Dhananjay Sawant is a Commerce Graduate with over 18 years of experience
-in CSSD designing, healthcare marketing, and project execution. He has played
-a key role in delivering innovative and scalable sterile service solutions.
-          `,
-          points: [
-            "CSSD Design & Implementation leadership",
-            "Healthcare marketing & strategic business development",
-            "Client relationship management & project execution",
-          ],
-        },
-        {
-          name: "Mr. Sanjay Khandagale",
-          role: "Director | Manufacturing & Production",
-          image: "/images/director_01.jpg",
-          bio: `
-With over 20 years of manufacturing experience, Mr. Sanjay Khandagale
-specializes in CSSD equipment and stainless steel hospital furniture.
-He is a Production Studies graduate with deep expertise in quality control,
-process optimization, and regulatory standards.
-          `,
-          points: [
-            "20+ years leadership in healthcare manufacturing",
-            "Manufacturing excellence & quality assurance systems",
-            "Process optimization & regulatory compliance",
-          ],
-        },
-      ].map((director, i) => (
+    <section className="director-hero" ref={sectionRef}>
+      {directors.map((d, i) => (
         <div
           key={i}
-          style={{
-            display: "grid",
-            gridTemplateColumns: "360px 1fr",
-            gap: "60px",
-            alignItems: "center",
-            marginBottom: "110px",
-          }}
+          className={`director-row ${i % 2 !== 0 ? "reverse" : ""}`}
         >
           {/* IMAGE */}
-          <div
-            style={{
-              background: "#e6f7f8",
-              padding: "26px",
-              borderRadius: "26px",
-              textAlign: "center",
-            }}
-          >
-            <span
-              style={{
-                display: "inline-block",
-                background: "#2aaab4",
-                color: "#fff",
-                fontSize: "13px",
-                padding: "6px 16px",
-                borderRadius: "999px",
-                marginBottom: "16px",
-                fontWeight: 600,
-                letterSpacing: "0.4px",
-              }}
-            >
-              Board Director
-            </span>
-
-            <img
-              src={director.image}
-              alt={director.name}
-              style={{
-                width: "100%",
-                borderRadius: "22px",
-                objectFit: "cover",
-              }}
-            />
+          <div className="director-photo">
+            <img src={d.image} alt={d.name} />
           </div>
 
-          {/* CONTENT */}
-          <div>
-            <h2 style={{ fontSize: "32px", fontWeight: 600 }}>
-              {director.name}
-            </h2>
+          {/* TEXT */}
+          <div className="director-text">
+            <span className="small-title">
+              VIDA Life Sciences Leadership
+            </span>
 
-            <p
-              style={{
-                color: "#2aaab4",
-                marginTop: "6px",
-                fontWeight: 500,
-              }}
-            >
-              {director.role}
-            </p>
+            <blockquote>“{d.quote}”</blockquote>
 
-            <p style={{ marginTop: "22px", fontSize: "16px", lineHeight: 1.8 }}>
-              {director.bio}
-            </p>
+            <p className="name">{d.name}</p>
+            <p className="designation">{d.role}</p>
 
-            {/* SOCIAL */}
-            <div style={{ display: "flex", gap: "14px", marginTop: "20px" }}>
-              <span style={iconStyle}><FaLinkedinIn /></span>
-              <span style={iconStyle}><FaEnvelope /></span>
-            </div>
-
-            {/* EXPERIENCE */}
-            <div style={{ marginTop: "32px" }}>
-              <h4 style={{ fontSize: "18px", fontWeight: 600 }}>
-                Professional Expertise
-              </h4>
-
-              <ul style={{ marginTop: "12px", paddingLeft: "18px" }}>
-                {director.points.map((point, idx) => (
-                  <li key={idx} style={{ marginBottom: "8px" }}>
-                    {point}
-                  </li>
-                ))}
-              </ul>
-            </div>
+            {d.link && (
+              <Link href={d.link} className="cta">
+                View Full Profile →
+              </Link>
+            )}
           </div>
         </div>
       ))}
 
-      {/* RESPONSIVE */}
-      <style>{`
+      {/* STYLES */}
+      <style jsx global>{`
+        .director-hero {
+          background: #ffffff;
+          padding: 140px 8%;
+          font-family: Inter, sans-serif;
+        }
+
+        .director-row {
+          max-width: 1280px;
+          margin: 0 auto 160px;
+          display: grid;
+          grid-template-columns: 420px 1fr;
+          gap: 120px;
+          align-items: center;
+        }
+
+        .director-row.reverse {
+          grid-template-columns: 1fr 420px;
+        }
+
+        .director-row.reverse .director-photo {
+          order: 2;
+        }
+
+        /* IMAGE – NO BACKGROUND */
+        .director-photo img {
+          width: 100%;
+          border-radius: 24px;
+          background: transparent;
+          box-shadow: none;
+        }
+
+        /* TEXT */
+        .small-title {
+          font-size: 14px;
+          font-weight: 600;
+          letter-spacing: 0.04em;
+          color: #6b7280;
+          text-transform: uppercase;
+        }
+
+        blockquote {
+          margin-top: 24px;
+          font-size: 34px;
+          line-height: 1.45;
+          font-weight: 500;
+          color: #111827;
+          max-width: 760px;
+        }
+
+        .name {
+          margin-top: 36px;
+          font-size: 18px;
+          font-weight: 600;
+          color: #111827;
+        }
+
+        .designation {
+          font-size: 16px;
+          color: #6b7280;
+          margin-top: 4px;
+        }
+
+        .cta {
+          display: inline-block;
+          margin-top: 28px;
+          font-size: 16px;
+          font-weight: 500;
+          color: #6d28d9;
+          text-decoration: none;
+        }
+
+        .cta:hover {
+          text-decoration: underline;
+        }
+
+        /* MOBILE */
         @media (max-width: 900px) {
-          section > div > div {
-            grid-template-columns: 1fr !important;
-            text-align: center;
+          .director-row,
+          .director-row.reverse {
+            grid-template-columns: 1fr;
+            gap: 60px;
+          }
+
+          .director-row.reverse .director-photo {
+            order: 0;
+          }
+
+          blockquote {
+            font-size: 26px;
           }
         }
       `}</style>
     </section>
   );
 }
-
-const iconStyle = {
-  width: "38px",
-  height: "38px",
-  borderRadius: "50%",
-  background: "#f1f5f9",
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "center",
-  cursor: "pointer",
-  fontSize: "16px",
-};

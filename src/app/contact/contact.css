@@ -1,55 +1,120 @@
-/* ================= CONTACT HERO SECTION ================= */
-
+/* ================= CONTACT HERO ================= */
 .contact-hero {
   position: relative;
-  background: #0a4c92;
-  padding: 70px 0;
-  color: white;
+  background: linear-gradient(135deg, #0a4c92, #063468);
+  padding: 100px 0;
+  color: #ffffff;
+  overflow: hidden;
+}
+
+/* Decorative shapes */
+.hero-shape {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.35;
+}
+
+.shape-1 {
+  width: 420px;
+  height: 420px;
+  background: #1da1f2;
+  top: -120px;
+  left: -120px;
+}
+
+.shape-2 {
+  width: 380px;
+  height: 380px;
+  background: #00c6ff;
+  bottom: -140px;
+  right: -120px;
 }
 
 .contact-wrapper {
   max-width: 1300px;
   margin: auto;
+  padding: 0 40px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 30px;
-  gap: 40px;
+  gap: 80px;
+  position: relative;
+  z-index: 2;
 }
 
-/* LEFT SIDE */
+/* LEFT CONTENT */
 .hero-left {
   flex: 1;
 }
 
+.hero-eyebrow {
+  display: inline-block;
+  font-size: 13px;
+  letter-spacing: 2px;
+  font-weight: 600;
+  color: #cde6ff;
+  margin-bottom: 18px;
+}
+
 .hero-left h1 {
-  font-size: 50px;
-  font-weight: 700;
-  line-height: 1.2;
+  font-size: 54px;
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 22px;
+}
+
+.hero-left h1 span {
+  color: #7dd3fc;
 }
 
 .hero-left p {
   font-size: 18px;
-  margin: 15px 0 25px;
-  opacity: 0.9;
+  line-height: 1.7;
+  color: #e2edff;
+  max-width: 520px;
+}
+
+/* ACTION BUTTONS */
+.hero-actions {
+  margin-top: 34px;
+  display: flex;
+  gap: 18px;
 }
 
 .hero-btn {
-  background: #ffffff;
-  color: #0a4c92;
-  padding: 12px 30px;
-  border-radius: 10px;
+  padding: 14px 34px;
+  border-radius: 12px;
   font-weight: 600;
+  font-size: 15px;
   text-decoration: none;
   transition: 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.hero-btn:hover {
-  background: #e7362b;
-  color: white;
+/* Primary */
+.hero-btn.primary {
+  background: #ffffff;
+  color: #0a4c92;
 }
 
-/* RIGHT SIDE IMAGE */
+.hero-btn.primary:hover {
+  background: #eaf3ff;
+}
+
+/* Outline */
+.hero-btn.outline {
+  border: 2px solid rgba(255,255,255,0.6);
+  color: #ffffff;
+}
+
+.hero-btn.outline:hover {
+  background: rgba(255,255,255,0.15);
+}
+
+/* RIGHT IMAGE */
 .hero-right {
   flex: 1;
   display: flex;
@@ -57,11 +122,13 @@
 }
 
 .hero-img {
-  width: 50%;
-  max-width: 520px;
-  border-radius: 18px;
+  width: 100%;
+  max-width: 480px;
+  border-radius: 22px;
   object-fit: cover;
-  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
+  box-shadow:
+    0 30px 70px rgba(0,0,0,0.35),
+    inset 0 0 0 1px rgba(255,255,255,0.15);
 }
 
 /* ================= RESPONSIVE ================= */
@@ -69,20 +136,22 @@
   .contact-wrapper {
     flex-direction: column;
     text-align: center;
+    gap: 50px;
   }
 
-  .hero-right {
-    margin-top: 30px;
+  .hero-left p {
+    margin: auto;
   }
 
-  .hero-img {
-    max-width: 90%;
+  .hero-actions {
+    justify-content: center;
   }
 
   .hero-left h1 {
-    font-size: 38px;
+    font-size: 40px;
   }
 }
+
 
 
 /* ================= MAIN CONTACT ================= */

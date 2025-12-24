@@ -75,7 +75,7 @@ export default function Navbar() {
                     <Link href="/about">About Us</Link>
                   </li>
                   <li>
-                    <Link href="/about/certificate">
+                    <Link href="/certificate">
                       Our Certificate
                     </Link>
                   </li>
@@ -85,7 +85,7 @@ export default function Navbar() {
                     </Link>
                   </li>
                   <li>
-                    <Link href="/about/directors">
+                    <Link href="/director">
                       Our Directors
                     </Link>
                   </li>
