@@ -53,7 +53,7 @@ export default function IndiaPresenceSection() {
 
         <div className="right">
           <img
-            src="./images/india_01.png"
+            src="./images/glob_01.gif"
             alt="VIDA India Presence"
             className="map"
           />
@@ -136,7 +136,7 @@ export default function IndiaPresenceSection() {
         .map {
           width: 100%;
           max-width: 520px;
-          filter: drop-shadow(0 10px 30px rgba(0,0,0,0.15));
+    
         }
 
         /* PINS */

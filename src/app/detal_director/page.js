@@ -69,7 +69,6 @@ export default function DirectorDetail() {
       <div className="side-image right" ref={rightImgRef} />
 
       <div className="page-wrap">
-
         {/* HERO */}
         <header className="hero fade-up">
           <span className="badge">Leadership Journey</span>
@@ -140,10 +139,18 @@ export default function DirectorDetail() {
 
         {/* CTA */}
         <div className="cta fade-up">
-          <a className="btn primary" href="/pdfs/dr-onkar-yadav-profile.pdf" download>
+          <a
+            className="btn primary"
+            href="/pdfs/dr-onkar-yadav-profile.pdf"
+            download
+          >
             <FaDownload /> Biography
           </a>
-          <a className="btn outline" href="/pdfs/vida-handbook.pdf" download>
+          <a
+            className="btn outline"
+            href="/pdfs/vida-handbook.pdf"
+            download
+          >
             <FaBook /> Company Handbook
           </a>
         </div>
@@ -159,32 +166,30 @@ export default function DirectorDetail() {
           overflow: hidden;
         }
 
-        /* SIDE IMAGES (LARGER & CLEAN) */
+        /* SIDE IMAGES */
         .side-image {
           position: absolute;
-          width: 720px;
-          height: 820px;
+          width: 990px;
+          height: 920px;
           background: url("/images/bg-element.webp") center / contain no-repeat;
-          opacity: 1; /* IMPORTANT: no washout */
           pointer-events: none;
         }
 
         .side-image.left {
           top: -40px;
-          left: -190px;
+          left: -380;
         }
 
         .side-image.right {
           bottom: -40px;
-          right: -150px;
+          right: -350px;
           transform: scaleX(-1);
         }
 
-        /* CONTENT */
         .page-wrap {
-          position: relative;
           max-width: 1100px;
           margin: 0 auto;
+          position: relative;
           z-index: 2;
         }
 
@@ -226,15 +231,23 @@ export default function DirectorDetail() {
           margin-bottom: 160px;
         }
 
+        /* 🔥 IMAGE BACKGROUND FIX */
         .image-card {
-          background: #fff;
+          background: transparent;
           padding: 30px;
           border-radius: 28px;
-          box-shadow: 0 30px 80px rgba(0,0,0,0.08);
+    
         }
 
         .image-card img {
-          width: 100%;
+          width: 300px;
+          height: 300px;
+          display: block;
+          background: transparent;
+
+          /* REMOVE WHITE BACKGROUND */
+          mix-blend-mode: multiply;
+          filter: contrast(1.05);
         }
 
         .profile-content blockquote {
@@ -281,8 +294,8 @@ export default function DirectorDetail() {
           border-radius: 14px;
           font-weight: 600;
           display: inline-flex;
-          gap: 10px;
           align-items: center;
+          gap: 10px;
           text-decoration: none;
           transition: 0.3s;
         }

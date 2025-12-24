@@ -55,13 +55,10 @@ export default function FAQSection() {
                 return (
                   <li key={i} className={`faqItem ${isOpen ? "open" : ""}`}>
                     
-                    {/* QUESTION ROW */}
                     <div className="question">
                       <span className="questionText">{item.q}</span>
 
-                      {/* ONLY ICON IS CLICKABLE */}
                       <button
-                        type="button"
                         className="iconBtn"
                         onClick={() => toggleFAQ(i)}
                         aria-expanded={isOpen}
@@ -70,9 +67,11 @@ export default function FAQSection() {
                       </button>
                     </div>
 
-                    {/* ANSWER */}
+                    {/* ✅ FIXED ANSWER */}
                     <div className="answer">
-                      <p>{item.a}</p>
+                      <div className="answerInner">
+                        <p>{item.a}</p>
+                      </div>
                     </div>
 
                   </li>
@@ -116,7 +115,6 @@ export default function FAQSection() {
           background: #efe9e6;
           border-radius: 50%;
           transform: translateY(-50%);
-          pointer-events: none;
         }
 
         .contentCol {
@@ -136,7 +134,7 @@ export default function FAQSection() {
           color: #6b7280;
         }
 
-        .faqWrap h2 {
+        h2 {
           font-size: 42px;
           margin: 14px 0 40px;
           color: #111827;
@@ -145,7 +143,6 @@ export default function FAQSection() {
         ul {
           list-style: none;
           padding: 0;
-          margin: 0;
         }
 
         .faqItem {
@@ -166,7 +163,6 @@ export default function FAQSection() {
           color: #1f2937;
         }
 
-        /* ✅ ICON BUTTON (FIX) */
         .iconBtn {
           width: 36px;
           height: 36px;
@@ -174,27 +170,28 @@ export default function FAQSection() {
           border: 1px solid #1f2937;
           background: transparent;
           font-size: 22px;
-          line-height: 1;
           cursor: pointer;
           transition: all 0.25s ease;
         }
 
         .iconBtn:hover {
           background: #1f2937;
-          color: #ffffff;
+          color: #fff;
         }
 
-        /* ANSWER */
+        /* ✅ PERFECT ACCORDION FIX */
         .answer {
-          max-height: 0;
-          overflow: hidden;
-          opacity: 0;
-          transition: max-height 0.45s ease, opacity 0.3s ease;
+          display: grid;
+          grid-template-rows: 0fr;
+          transition: grid-template-rows 0.45s ease;
         }
 
         .faqItem.open .answer {
-          max-height: 500px;
-          opacity: 1;
+          grid-template-rows: 1fr;
+        }
+
+        .answerInner {
+          overflow: hidden;
         }
 
         .answer p {
@@ -217,7 +214,7 @@ export default function FAQSection() {
             padding: 80px 40px;
           }
 
-          .faqWrap h2 {
+          h2 {
             font-size: 32px;
           }
         }
